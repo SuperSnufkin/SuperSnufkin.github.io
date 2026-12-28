@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Nodo Cero</title>
+<meta name="description" content="Juego de texto en español que simula ser hacker ético desde una terminal clásica de fondo negro y letras verdes. Se reciben encargos por correo, se escanean servidores ficticios, se descifran claves y se resuelven casos aprendiendo ciberseguridad. Simulador de hacking, aventura de texto, hacker simulator, hack the game, terminal game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<style>
+@font-face{font-family:VT323;src:url(vt323.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--g:#00c000;--b:#00ff00;--t:#004000;--d:#009a00;--w:#c0ffc0;--r:#ff5d4d;--y:#ffe04a}
+:root[data-c=ambar]{--g:#d98e00;--b:#ffb000;--t:#432b00;--d:#b07a14;--w:#ffeec4}
+:root[data-c=azul]{--g:#2fa3dc;--b:#5fd0ff;--t:#05324a;--d:#2b86b3;--w:#d8f3ff}
+:root[data-c=violeta]{--g:#9a6cf0;--b:#b98cff;--t:#2c1457;--d:#8a63d6;--w:#ecdfff}
+:root[data-c=rosa]{--g:#e0559f;--b:#ff7ac0;--t:#4d0f30;--d:#c24c8b;--w:#ffe0ef}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#000}
+body{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;border:2px solid var(--b);color:var(--g);font:21px/1.18 VT323,"Courier New",monospace}
+.bar,.bt,#st,.win label{font-family:Tahoma,"DejaVu Sans",Roboto,sans-serif}
+/* Título: bloques verdes sobre una base más clara, con el nombre en el hueco */
+.bar{display:flex;gap:2px;background:var(--b);color:var(--t);font-weight:700;font-size:15px;line-height:26px;padding-bottom:2px;user-select:none}
+.bar i{background:var(--g);flex:1}.bar i:first-child{flex:0 0 28px}.bar b{padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar u{background:var(--g);flex:0 0 28px}
+#tools{display:grid;grid-template-columns:repeat(5,1fr) 14px 1fr;gap:8px 10px;padding:9px 16px}
+.bt{background:var(--b);border:2px solid var(--g);color:#000;font-weight:700;font-size:15px;min-height:44px;padding:2px 6px;cursor:pointer;touch-action:manipulation;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt:hover,.bt:active{background:var(--g)}.bt:focus-visible,#chips button:focus-visible,select:focus-visible{outline:2px solid var(--w);outline-offset:1px}
+.bt.nuevo{animation:av 1s steps(2) infinite}@keyframes av{50%{background:var(--w)}}
+#tools .bt{grid-row:1}#tools .bt:nth-child(n+7){grid-row:2}#a1{grid-column:7}#a2{grid-column:7}
+.con{display:grid;grid-template-rows:minmax(0,1fr) auto;border:1px solid var(--g);margin:0 8px}
+#out{overflow-y:auto;padding:8px 12px 0;overflow-wrap:anywhere;white-space:pre-wrap;scrollbar-color:var(--g) #000;outline:0}
+#out div{min-height:1.18em}.dim{color:var(--d)}.hi{color:var(--w)}.bad{color:var(--r)}.warn{color:var(--y)}
+.inv{background:var(--b);color:#000;padding:0 8px;width:fit-content;max-width:100%}
+form{display:flex;gap:8px;align-items:center;padding:0 4px 4px 12px}#ps{white-space:nowrap;max-width:50vw;overflow:hidden}
+input,select{font:inherit;color:var(--w);background:#000;border:1px solid var(--g);border-radius:0;padding:6px 8px;min-height:44px;width:100%}
+#in{flex:1;border:0;outline:0;padding:0;caret-color:var(--b)}#ok{min-width:84px}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:7px 8px 0;min-height:51px;scrollbar-width:none}
+#chips button{flex:none;min-height:44px;padding:4px 13px;font:inherit;color:var(--w);background:#000;border:1px solid var(--d);cursor:pointer;touch-action:manipulation}#chips .go{border-color:var(--b);color:var(--b)}
+#st{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:0 28px;padding:5px 18px 6px;font-size:14px;line-height:19px}
+#st span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#st .der{text-align:right;color:var(--w)}#tr.bad{font-weight:700}
+.win{position:fixed;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 20px));max-height:calc(100% - 20px);display:flex;flex-direction:column;background:#000;border:2px solid var(--b);box-shadow:0 0 0 1px #000,10px 10px 0 #000b}
+.win .bar{cursor:move;touch-action:none;line-height:34px;flex:none}.win .bar button{flex:0 0 44px;border:0;background:var(--b);color:var(--t);font:inherit;cursor:pointer}
+.cuerpo{padding:14px 16px;overflow-y:auto;display:grid;gap:10px;overflow-wrap:anywhere}.cuerpo pre{font:inherit;margin:0;white-space:pre-wrap}
+.win label{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:10px;font-size:15px}.win label>*{font-family:VT323,monospace;font-size:21px}
+.win .cmd{color:var(--y);border-top:1px solid var(--d);padding-top:10px}.fila{display:flex;flex-wrap:wrap;gap:8px}.fila .bt{flex:1 0 96px}.fila input{flex:3 1 180px;width:auto}
+.caja{border:1px solid var(--g);padding:10px 12px;max-height:46vh;overflow-y:auto}
+.lista button{display:block;width:100%;min-height:44px;text-align:left;font:inherit;color:var(--g);background:#000;border:0;border-bottom:1px solid var(--t);cursor:pointer;padding:4px 8px}.lista button:hover{background:var(--t)}.lista .n{color:var(--w)}
+/* Códec: dos retratos y el medidor en el centro */
+.win.ancha{width:min(760px,calc(100vw - 20px))}.codec{display:grid;grid-template-columns:1fr minmax(84px,.8fr) 1fr;gap:12px;align-items:center}.codec figure{margin:0;border:2px solid var(--g);background:#000}.codec canvas{display:block;width:100%;max-height:38vh;object-fit:contain;image-rendering:pixelated}.codec figcaption{background:var(--g);color:#000;text-align:center;padding:1px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.centro{text-align:center;color:var(--b)}.centro b{display:block;font-weight:400;font-size:clamp(28px,6vw,52px);line-height:1;margin-top:10px}.centro small{font-size:18px;color:var(--g)}.medidor{display:grid;gap:3px}.medidor i{height:clamp(5px,1.2vh,11px);background:var(--t);margin-left:auto}.medidor i.on{background:var(--b)}
+.codec.solo{grid-template-columns:1fr minmax(84px,.5fr)}.codec.solo figure{display:none}.codec .onda{display:none;width:100%;height:110px;border:1px solid var(--g)}.codec.solo .onda{display:block}
+.win.ancha .fila .bt{flex:1 0 auto}.cuarto{display:block;width:100%;image-rendering:pixelated;border:1px solid var(--g)}.mejora{display:grid;grid-template-columns:1fr 124px;gap:4px 12px;align-items:center;border-top:1px solid var(--t);padding-top:8px}.mejora .bt{grid-column:2;grid-row:1/3}
+.dice{min-height:4.8em;color:var(--w);border-top:1px solid var(--d);padding-top:10px!important}
+#intro{position:fixed;inset:0;z-index:9;background:#000;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}#intro>*:not(canvas){position:relative}
+#intro h1{font:400 clamp(64px,15vw,150px)/.82 VT323,monospace;letter-spacing:.09em;margin:0;color:var(--b);text-shadow:0 0 6px var(--b),0 0 26px var(--g)}#intro .bt{flex:none;padding:2px 18px}#intro form{padding:0;width:min(420px,88vw)}#intro p{margin:0;background:#000;padding:0 8px}
+@media(max-width:700px){body{font-size:18px}#tools{grid-template-columns:repeat(4,1fr);gap:5px;padding:6px 8px}#tools #a1,#tools #a2{grid-column:auto}#tools .bt,#tools .bt:nth-child(n+7){grid-row:auto}#tools .bt{font-size:13px;padding:2px 1px}.con{margin:0 5px}#st{grid-template-columns:auto minmax(0,1fr);gap:0 14px;padding:4px 10px;font-size:13px}#st .der{grid-column:1/-1;text-align:left;order:1}.win label{grid-template-columns:1fr;gap:3px}}
+@media(max-height:520px){#tools{display:flex;overflow-x:auto;padding:5px 8px;scrollbar-width:none}#tools .bt{flex:none;padding:2px 14px}#st{display:none}}
+@media(prefers-reduced-motion:reduce){.bt.nuevo{animation:none}}
+</style>
+</head>
+<body>
+<div class="bar"><i></i><i></i><b id="ti">=[ Nodo Cero ]=</b><i></i><u></u></div>
+<nav id="tools" aria-label="Herramientas"></nav>
+<main class="con"><div id="out" role="log" tabindex="0">Encendiendo el equipo…</div>
+<form id="f"><span id="ps">&gt;</span><input id="in" aria-label="Comando" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><button id="ok" class="bt">Enviar</button></form></main>
+<div id="chips"></div>
+<footer id="st"><span id="s1"></span><span id="tr"></span><span id="s3" class="der"></span><span id="s2"></span><span id="s4"></span><span id="s6" class="der"></span></footer>
+<script src="casos.js"></script>
+<script src="miku.js"></script>
+<script src="casa.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>

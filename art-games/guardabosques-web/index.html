@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guardabosques</title>
+<meta name="description" content="Juego de disparos en primera persona en 3D low poly. La persona defiende un bosque de incendiarios con dardos tranquilizantes y apaga el fuego con un cañón de agua. Tiene diez niveles con lluvia, nieve, otoño y noche, modo supervivencia, música, logros, mejoras, un avión cisterna, puntuación, tres dificultades y controles táctiles para tableta o teclado y ratón. FPS, shooter, forest ranger, firefighter game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+@font-face{font-family:"National Park";src:url(national-park.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--wood:#4b2a16;--wood2:#66401f;--cream:#ffedb8;--water:#4cc9f0;--fire:#ff6a1f;--leaf:#8bd450}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#20362c;color:var(--cream);font:500 16px/1.4 "National Park","Trebuchet MS",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+.screen{position:fixed;inset:0;overflow-y:auto;display:flex;padding:20px clamp(16px,5vw,64px);z-index:5}
+.sign{margin:auto 0;width:min(480px,100%);background:var(--wood);border-radius:14px;padding:22px;box-shadow:inset 0 0 0 5px var(--wood),inset 0 0 0 7px #ffedb866,0 14px 0 #0004}
+#over{background:#0b1a1488}#over .sign{margin:auto}
+h1,h2{margin:0;line-height:1.05;font-weight:800}h1{font-size:clamp(34px,6vw,50px)}h2{font-size:34px}
+p{margin:8px 0 14px}
+#levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#levels p,#levels .wide{grid-column:1/-1}
+#levels button{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:50px;padding:6px 12px;border-radius:9px;background:var(--wood2);text-align:left}
+#levels button:not(:disabled):hover{background:#7d5028}#levels button:disabled{opacity:.5;cursor:default}
+#levels b{flex:1 1 auto;font-size:17px}#levels span{font-size:15px;letter-spacing:0}
+.stars{letter-spacing:2px;font-size:18px}
+.go{min-height:52px;padding:10px 22px;border-radius:9px;background:var(--cream);color:#3a1e0d;font-weight:800;font-size:18px}
+.alt{min-height:52px;padding:10px 18px;border-radius:9px;background:var(--wood2);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#opts button{flex:1 1 30%;min-height:44px;padding:6px 8px;border-radius:9px;background:none;box-shadow:inset 0 0 0 2px #ffedb866;font-size:15px}
+#ups{display:grid;gap:8px}#ups p{margin:6px 0 0;font-weight:700}#ups button{display:grid;padding:9px 14px;min-height:56px;border-radius:9px;background:var(--wood2);text-align:left}#ups b{font-size:17px}#ups span{font-size:15px}#ups button[aria-pressed=true]{background:var(--cream);color:#3a1e0d}
+.go:disabled{opacity:.45;cursor:default}.stars small{letter-spacing:0;font-size:14px;margin-right:6px}
+#score{position:absolute;top:128px;left:16px;font-size:15px}
+#plane{padding:5px 12px;margin-bottom:8px;border-radius:8px;text-align:center;font-size:14px;font-weight:700;background:linear-gradient(90deg,#c98a1a var(--c,0%),#0007 0)}#plane.ready{color:#2a1500;text-shadow:none;background:#ffcf33}
+.istouch #plane{display:none}
+#bplane{right:30px;bottom:240px;width:78px;height:78px;padding:0;font-size:15px;background:conic-gradient(#ffcf33 var(--c,0%),#0008 0);color:#fff;text-shadow:0 1px 3px #000}#bplane.ready{background:#ffcf33;color:#2a1500;text-shadow:none;box-shadow:0 0 0 6px #ffcf3366}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,#0000 58%,#0006)}
+#help{margin:10px 0;font-size:15px}#info .sign{margin:auto;width:min(620px,100%)}#ib{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px;margin-top:12px}#ib div{display:grid;align-content:start;padding:9px 13px;border-radius:9px;background:var(--wood2);opacity:.55}#ib .got{opacity:1}#ib span{font-size:15px}#info{background:#0b1a1488}
+#tip{position:absolute;left:50%;top:32%;transform:translateX(-50%);width:max-content;max-width:min(520px,88vw);padding:12px 20px;border-radius:10px;background:var(--wood);text-align:center;font-weight:700;font-size:19px;text-shadow:none}
+#ach{position:fixed;z-index:9;left:50%;top:14px;transform:translate(-50%,-90px);transition:transform .35s;padding:11px 20px;border-radius:10px;background:var(--cream);color:#3a1e0d;font-weight:800;pointer-events:none}#ach.on{transform:translate(-50%,0)}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:2;text-shadow:0 1px 3px #000,0 0 9px #000b}
+.top{position:absolute;top:14px;left:16px;width:min(230px,42vw);display:grid;gap:8px}
+.bar{height:12px;border-radius:6px;background:#0007;overflow:hidden;margin-top:2px}.bar i{display:block;height:100%;width:100%;transform-origin:left}
+#forest i{background:var(--leaf)}#life i{background:#ff7b6b}#tank i{background:var(--water)}
+.lab{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+#radar{position:absolute;top:12px;right:14px;width:116px;height:116px}
+#pause{pointer-events:auto;position:absolute;top:136px;right:14px;width:116px;height:44px;border-radius:9px;background:var(--wood);font-weight:700}
+#goal{position:absolute;top:104px;left:16px;font-weight:700;font-size:16px}
+#toast{padding:6px 18px;border-radius:12px;background:#1a0e06a6;position:absolute;top:24%;left:50%;transform:translateX(-50%);width:max-content;max-width:86vw;text-align:center;font-weight:800;font-size:clamp(20px,3.4vw,28px);opacity:0;transition:opacity .25s}
+#cross{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border:2px solid #fffc;border-radius:50%}
+#cross:after{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff}
+#cross.on{border-color:var(--fire)}#cross.hit{transform:scale(1.5);border-color:var(--leaf)}
+#ammo{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:200px}
+#darts{letter-spacing:3px}
+#hurt{position:absolute;inset:0;box-shadow:inset 0 0 130px 30px #ff3b10;opacity:0}
+.touch{display:none}.istouch .touch{display:block}
+#stick{position:absolute;left:34px;bottom:40px;width:128px;height:128px;border-radius:50%;background:#fff2;border:2px solid #fff6}
+#knob{position:absolute;left:34px;top:34px;width:56px;height:56px;border-radius:50%;background:#fffa}
+.act{pointer-events:auto;position:absolute;border-radius:50%;font-weight:800;touch-action:none;text-shadow:none;color:#1c1008;border:3px solid #fff8}
+#bfire{right:26px;bottom:120px;width:104px;height:104px;background:#ffd45ee0}
+#bwater{right:136px;bottom:42px;width:96px;height:96px;background:#4cc9f0e0}
+#bjump{right:30px;bottom:34px;width:70px;height:70px;background:#ffedb8c0;font-size:14px}
+#bload{right:140px;bottom:150px;width:78px;height:78px;padding:0;background:#ffedb8c0;font-size:14px}
+@media(max-width:620px){#toast{top:232px}.istouch #ammo{bottom:auto;top:158px;left:16px;transform:none;width:42vw}.istouch #stick{left:16px}#radar{width:96px;height:96px}#pause{width:96px;top:114px}.lab{font-size:14px}#bfire{right:12px}#bwater{right:116px;width:84px;height:84px}#bload{right:122px;bottom:138px}#bplane{right:24px;bottom:232px}#bjump{right:20px}}
+@media(max-height:520px){#toast{top:14%}#tip{top:20%}.sign{padding:16px 20px}}
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="hud" hidden>
+  <div id="vig"></div><div id="hurt"></div>
+  <div class="top">
+    <div id="forest"><div class="lab"><span>Bosque</span><span id="fpc"></span></div><div class="bar"><i></i></div></div>
+    <div id="life"><div class="lab"><span>Salud</span></div><div class="bar"><i></i></div></div>
+  </div>
+  <div id="goal"></div><div id="score"></div>
+  <canvas id="radar" width="232" height="232"></canvas>
+  <button id="pause">Pausa</button>
+  <div id="toast" role="status"></div>
+  <div id="tip" hidden></div><div id="cross"></div>
+  <div id="ammo"><div id="plane"></div><div class="lab"><span>Dardos</span><span id="darts"></span></div><div id="tank"><div class="lab"><span>Agua</span></div><div class="bar"><i></i></div></div></div>
+  <div class="touch"><div id="stick"><div id="knob"></div></div>
+    <button class="act" id="bfire">Dardo</button><button class="act" id="bwater">Agua</button>
+    <button class="act" id="bplane">Avión</button><button class="act" id="bjump">Saltar</button><button class="act" id="bload">Recargar</button></div>
+</div>
+<div id="ach" role="status"></div>
+<div class="screen" id="menu"><div class="sign">
+  <h1>Guardabosques</h1>
+  <p id="intro">Duerme a los incendiarios, apaga el fuego y salva el bosque.</p>
+  <div id="levels"><p>Cargando el bosque…</p></div>
+  <div class="row"><button class="alt" id="blog">Logros</button><button class="alt" id="bhelp">Cómo se juega</button></div>
+  <div id="slot"><div id="opts" hidden><button id="o-diff"></button><button id="o-sens"></button><button id="o-snd"></button><button id="o-mus"></button><button id="o-vib"></button></div></div>
+</div></div>
+<div class="screen" id="info" hidden><div class="sign"><h2 id="it"></h2><p id="help"></p><div id="ib"></div><div class="row"><button class="go" id="iback">Volver</button></div></div></div>
+<div class="screen" id="over" hidden><div class="sign"><h2 id="ot"></h2><div class="stars" id="os" style="font-size:40px"></div><p id="op"></p><div id="ups" hidden></div><div class="row"><button class="go" id="ok"></button><button class="alt" id="retry">Repetir nivel</button><button class="alt" id="quit">Menú</button></div></div></div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
