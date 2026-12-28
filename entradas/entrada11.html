@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Pachi Micro OS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0e0b">
+  <link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <div class="barra-in">
+      <a class="marca" href="../index.html"><b>snufkin</b>@<i>carpa</i>:~$</a>
+      <ul class="nav">
+        <li><a href="../index.html">inicio</a></li>
+        <li><a href="../index.html#entradas" aria-current="page">entradas</a></li>
+        <li><a href="../apps/index.html">apps</a></li>
+        <li><a href="../art-games/index.html">art-games</a></li>
+        <li><a href="sobreelautor.html">sobre mí</a></li>
+      </ul>
+    </div>
+  </header>
+  <header>
+    <h1>Pachi Micro OS</h1>
+    <p><a href="../index.html">← Volver al inicio</a></p>
+  </header>
+  <main id="contenido">
+    <article>
+      <p>Agosto 2026</p>
+      <p>Versión 3.0 (actualizado en diciembre 2026)</p>
+      <p>Por: Israel G. Bistrain</p>
+      <p>Este documento se encuentra en construcción, las notas de la versión actual se irán publicando en el repositorio Git del proyecto</p>
+      <h2 id="descargar">Descargar Pachi Micro OS 3.0</h2>
+      <p>Ya no hace falta instalar nada: Python, Qt, el navegador y los códecs de audio y video van incluidos.</p>
+      <ul>
+        <li><p><a href="https://cloud.disroot.org/s/xBfxSdFaFz5XFkn/download">GNU/Linux: PachiMicroOS-3.0-x86_64.AppImage</a> (303 MB). Dale permiso de ejecución (clic derecho → Propiedades → Permitir ejecutar) y ábrelo. Funciona en Debian 12+, Ubuntu 23.04+, Linux Mint 22+ y similares. SHA-256: <code style="word-break: break-all">249044b52bb414138498cde3ba5f01db632b91c76e3c32fafcd54cc91610bc4f</code></p></li>
+        <li><p><a href="https://cloud.disroot.org/s/NpgqNTxfntWW28w/download">Windows: PachiMicroOS-3.0-windows.zip</a> (273 MB). Descomprímelo y abre PachiMicroOS.exe. SHA-256: <code style="word-break: break-all">df6e646e5351e7c596f99965ce4962572465ed13bb0af991510d326165c2f2cf</code></p></li>
+        <li><p><a href="https://git.disroot.org/supersnufkin/PachiMicroOS/releases/tag/v3.0">Código fuente y notas de la versión 3.0</a> en Disroot.</p></li>
+      </ul>
+      <h2>Novedades de la versión 3.0</h2>
+      <ul>
+        <li><p>24 aplicaciones. Se suman el editor de fotografías RAW (Darkroom), marca de agua, gestor de archivos, gestor de contraseñas con cifrado AES-256, terminal y calculadora de huella de CO2.</p></li>
+        <li><p>Nueva interfaz con barra lateral, pestañas y pantalla de inicio con tarjetas. Los 8 temas se aplican a todas las apps.</p></li>
+        <li><p>Paleta de comandos (Ctrl+K) para abrir cualquier app o cambiar de tema, y ventana de ajustes (Ctrl+,).</p></li>
+        <li><p>Música, radio y video sin VLC. El Ahora rediseñado con fase lunar y pronóstico de 3 días.</p></li>
+        <li><p>Migración a PySide6 (Qt 6) y versiones listas para usar en GNU/Linux y Windows.</p></li>
+      </ul>
+      <h2>Introducción</h2>
+      <p>Desde hace años considero que la libertad de elegir no está ligada estrechamente con el respeto a nuestra soberanía personal.</p>
+      <p>Las herramientas informáticas que utilizamos todos los días mantienen detrás horas de trabajo intenso, dependiendo si son libres o privativas podemos estudiarlas a fondo o resignarnos a pagar por ellas.</p>
+      <p>Hay múltiples ejemplos en la historia moderna donde herramientas informáticas privativas utilizan nuestros datos, nuestra identidad, nuestro trabajo y nuestros hábitos para fines desconocidos para nosotros, muchas veces resultan económicos, sociales y hasta políticos, cambiando incluso comportamientos a través de mensajes sutiles pero consistentes y sobre todo habituales.</p>
+      <p>Bajo este innegable escenario aún podemos elegir herramientas que satisfagan nuestras necesidades informáticas. Programas de código abierto y libres son la primera opción debido a años de trabajo detrás así como a comunidades libres que los construyen día con día.</p>
+      <p>Por otra parte, existe una tercera opción, la cual consiste en crear nuestras propias herramientas informáticas y mantener completa confianza y libertad en ellas.</p>
+      <p>Pachi Micro OS es una Suite de aplicaciones escrito en su totalidad con Python 3 la cual ofrece la posibilidad de resolver necesidades informáticas básicas, como navegar por la web, escribir textos, dibujar, escuchar música, ver videos, leer Ebooks o PDFs, todo en un solo sistema independiente.</p>
+      <h2>Por qué de la creación de nuestras propias herramientas</h2>
+      <p>En el mundo moderno se puede traficar la confianza. Basta con realizar una breve búsqueda en universidades, en internet y en la propia sociedad de a pie. Esa confianza que depositamos en alguien más, en un anónimo, en una empresa o en un gobierno muchas veces resulta verse oprimida, maltratada o engañada.</p>
+      <p>¿De qué manera podemos seguir depositando nuestra confianza en alguien que ha demostrado que puede ser nuestro verdugo a voluntad? ¿Qué ocurriría si adoptamos los conocimientos suficientes para crear nuestras herramientas y no depender tanto de aquellos que han traficado con nuestra confianza digital?</p>
+      <p>Si partimos de algo sencillo como escribir en nuestra computadora puede llevarnos a complicarnos tanto como queramos si podemos ver un poco más lejos. Podemos tener varias opciones como Microsoft Word o Pages de Apple. Ambas herramientas ofrecen la misma posibilidad y en una mayor o menor medida también ofrecen un seguimiento a cada carácter o palabra que escribimos o borramos. Generalmente las opciones de telemetría no pueden desactivarse por defecto en sistemas privativos, a pesar de que ofrezcan una pobre posibilidad.</p>
+      <p>Podemos usar LibreOffice, alternativa de código abierto para la escritura de documentos, podemos visualizar su código, ver cómo está construido por dentro y saber que nadie más observa lo que escribimos ni mide nuestros comportamientos, conoce nuestro trabajo o hábitos.</p>
+      <p>Como una tercera opción, ¿Qué tal si creamos nuestro propio editor de texto? Un editor acorde a nuestras necesidades de escritura, personalizado, modular y con las opciones que queremos, ni más ni menos?</p>
+      <p>La sensación y percepción de lo anterior conlleva a un cambio en las emociones, a una sensación y percepción de libertad genuina y de encontrarnos (Aunque sea por un momento) fuera de la red, en un verdadero lugar seguro.</p>
+      <h2>Código abierto y libre</h2>
+      <p>Podríamos pensar fácilmente que el aprender a escribir código, depurarlo, corregirlo y publicarlo es una tarea compleja y ardua. No nos equivocaríamos, sin embargo durante el camino se adquieren habilidades e incluso amigos, sin mencionar un sentido de pertenencia maravilloso. Lo anterior conlleva a que el tiempo que determinamos a aprender una habilidad básica para la vida moderna como lo es programar se convierta ya en una necesidad, así como aprender a sumar o restar, puede que lo anterior llegue a encontrarse en el espectro del "Debería ser" de un futuro cercano.</p>
+      <p>La Free Software Foundation menciona que el código libre debe tener ciertas características para ser considerado como tal. Partiendo de la base que "Abierto" no siempre es lo mismo que "libre" en términos de software.</p>
+      <p>¿Por qué escribir código y hacerlo libre? ¿Detrás de todo el trabajo se espera una remuneración económica de alguien? Creo que para responder lo anterior se debe considerar nuestro propio papel en nuestra comunidad o sociedad, aquel papel que, nos guste o no, nos acompaña en las decisiones que tomamos y que no siempre empata justamente con lo que se recibe – da de los demás.</p>
+      <p>Escribo Código Abierto porque puedo hacerlo, tengo el derecho y la libertad de hacerlo. Decido aprovechar ese derecho y exprimirlo ahora que puedo ya que no estoy seguro si en algún futuro tenga esa libertad. Probablemente en algún futuro escribir código solo sea un derecho licenciado de algunas empresas o gobiernos, quizá el conocimiento se encapsule a unos pocos con poder y los humanos que estén por debajo solo puedan aceptar a través del engaño que todo está bien. ¿Por qué lo anterior me suena a algo que ya ocurre en nuestros días en otros tópicos?</p>
+      <h2>Desarrollo (2024 – 2026)</h2>
+      <p>A finales de 2024 me encontraba terminando una relación laboral debido al hartazgo que para mí suponía estar en una oficina haciendo lo que hago y sobre todo al cansancio de todos los días despertarme con el propósito implícito de ganar dinero haciendo más rico al rico.</p>
+      <p>Comencé el desarrollo de pequeñas aplicaciones para Debian 12 (Sistema Operativo basado en GNU/Linux) como un pequeño hobby para practicar lo que había olvidado en los meses de oficina. Pronto me di cuenta de lo maravilloso que era volver a programar y ver el resultado del trabajo. Comencé publicando en Mastodon los avances de mis aplicaciones, un reproductor de música, un editor de textos, un editor-escritor de Haikús, un navegador web, etc.</p>
+      <p>Una mañana desperté con la idea de unificar todas esas pequeñas herramientas en un solo programa, de ahí nació Pachi Micro OS, "Pachi" por el pequeño perro de peluche que siempre me ha acompañado y "Micro OS" por simple estética del nombre ya que técnicamente no es un "Sistema Operativo" como tal.</p>
+      <p>Conforme iban pasando los meses desempleado, sin encontrar clientes y trabajando como repartidor en bicicleta el tiempo para programar que tenía se incrementaba por las noches. Lo anterior dio como resultado varios programas que incorporaba a Pachi Micro OS. Al día de hoy en su versión 2.0 se encuentran 18 aplicaciones completas que utilizo en mi día a día.</p>
+      <p>Para 2025 – 2026 comencé a trabajar en una ONG con bases éticas y respetuosas con mi estilo de vida nómada y con la remuneración por el trabajo ético que realizamos.</p>
+      <p>El desarrollo de Pachi Micro OS se detuvo por poco más de un año, se requerían actualizar varios módulos, dependencias y formas estéticas. Lo anterior se ha hecho en agosto de este año 2026 dando lugar a Pachi Micro OS 2.0, mientras tanto todo ese año utilicé la versión 1.</p>
+      <p>He elaborado otras herramientas de uso diario personales que deseo agregar a Pachi Micro OS como un editor de fotografías RAW que escribí en Python ya que en mi trabajo en la ONG soy fotógrafo y esa herramienta me ha salvado muchas veces. (Sobre todo de no pagar una licencia de Adobe).</p>
+      <h2>Apps Incluidas</h2>
+      <p>En Pachi Micro OS se incluyen las siguientes aplicaciones:</p>
+      <li>
+          <p>Editor de Haikús</p>
+      </li>
+      <li>
+          <p>Reproductor de música</p>
+      </li>
+      <li>
+          <p>Editor de texto</p>
+      </li>
+      <li>
+          <p>Navegador web con bloqueo de anuncios</p>
+      </li>
+      <li>
+          <p>Aplicación para consultar el clima</p>
+      </li>
+      <li>
+          <p>Aplicación para elaboración de dibujos</p>
+      </li>
+      <li>
+          <p>Calendario con diario incluido</p>
+      </li>
+      <li>
+          <p>Grabadora de voz</p>
+      </li>
+      <li>
+          <p>Reproductor de video</p>
+      </li>
+      <li>
+          <p>Radio online (Con Jazz, rock, Anime-music y noticias)</p>
+      </li>
+      <li>
+          <p>Lector RSS</p>
+      </li>
+      <li>
+          <p>Temporizador pomodoro</p>
+      </li>
+      <li>
+          <p>Calculadora científica</p>
+      </li>
+      <li>
+          <p>Cliente de Mastodon</p>
+      </li>
+      <li>
+          <p>Grabadora multipista (Para hacer bocetos musicales)</p>
+      </li>
+      <li>
+          <p>Lector de PDF/ E-books</p>
+      </li>
+      <li>
+          <p>El ahora (Conocer en tiempo real lo que ocurre en México y en el mundo en un vistazo)</p>
+      </li>
+      <li>
+          <p>Horario Bistrain</p>
+      </li>
+      <li>
+          <p>Traductor</p>
+      </li>
+      <h2>Recomendaciones</h2>
+      <p>Se espera que las aplicaciones antes mencionadas sean de utilidad para las personas que decidan probar Pachi Micro OS. Faltan cosas en su desarrollo, mejoras y arreglos mínimos, por lo anterior el desarrollo se encuentra abierto para personas como @Daroi que añadió el traductor y varios temas de colores a la interfaz.</p>
+      <p>Puedes <a href="#descargar">descargarlo listo para usar</a> en GNU/Linux y Windows, o correrlo desde el código fuente con Python 3. Se encuentran las instrucciones y el código fuente en:</p>
+      <p><a href="https://git.disroot.org/supersnufkin/PachiMicroOS">https://git.disroot.org/supersnufkin/PachiMicroOS</a></p>
+      <h2>Conclusiones</h2>
+      <p>La aventura de crear nuestros propios objetos / herramientas ha acompañado a la humanidad desde sus inicios, las transformaciones de las mismas ha entablado una relación naturaleza-humano más que estrecha. La actualidad nos permite contemplar esas sensaciones y percepciones con la lupa tecnológica.</p>
+      <p>El software libre y su propio mantenimiento inclina un poco la balanza hacia el peso de la libertad, la ética y el conocimiento mismo. Más que conformarnos con lo que nos brindan o nos colocan enfrente, no solo dudemos y cuestionemos sino creemos lo que nos gustaría que existiera.</p>
+      <p>Las herramientas del amo nunca destruirán la casa del amo.</p>
+      <p>___________________________________________________</p>
+      <p>Este documento, los gráficos y código se elaboraron utilizando software de código abierto.</p>
+      <li>
+          <p>Sistema operativo: Trisquel SO</p>
+      </li>
+      <li>
+          <p>Para escritura: LibreOffice</p>
+      </li>
+      <li>
+          <p>Gráficos: Krita y GIMP</p>
+      </li>
+      <li>
+          <p>Para el código informático: Python 3</p>
+      </li>
+      <p>Gracias por leer</p>
+      <p>Por: Israel G. Bistrain 2026</p>
+      <p>Si lo deseas puedes seguirme en Mastodon:</p>
+      <p><a href="https://mastodon.social/@supersnufkin">@supersnufkin@mastodon.social</a></p>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="envoltura">
+      <p>© 2025–2026 Israel G. Bistrain y Pachi</p>
+      <p>Sin cookies, sin rastreadores, sin JavaScript. <b>Solo HTML y CSS.</b></p>
+    </div>
+  </footer>
+</body>
+</html>

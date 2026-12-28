@@ -4,15 +4,29 @@
   <meta charset="UTF-8">
   <title>Sobre mi</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0e0b">
   <link rel="stylesheet" href="../estilo.css">
 </head>
 <body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <div class="barra-in">
+      <a class="marca" href="../index.html"><b>snufkin</b>@<i>carpa</i>:~$</a>
+      <ul class="nav">
+        <li><a href="../index.html">inicio</a></li>
+        <li><a href="../index.html#entradas">entradas</a></li>
+        <li><a href="../apps/index.html">apps</a></li>
+        <li><a href="../art-games/index.html">art-games</a></li>
+        <li><a href="sobreelautor.html" aria-current="page">sobre mí</a></li>
+      </ul>
+    </div>
+  </header>
   <header>
     <h1>Sobre mi.</h1>
     <p><a href="../index.html">← Volver al inicio</a></p>
   </header>
 
-  <main>
+  <main id="contenido">
     <article>
       <p>Crecí en un territorio hostil que cada día va más en decadencia tristemente.</p>
       <p>Actualmente vivo en una casa de campaña en compañía de mis libros, guitarra y Pachi (Perrito de peluche). </p>
@@ -43,8 +57,11 @@
     </article>
   </main>
 
-  <footer>
-    <p><small>© 2025 – Este sitio no usa cookies, rastreadores, JavaScript ni ninguna herramienta de los malosos. Solo HTML y CSS.</small></p>
+  <footer class="pie">
+    <div class="envoltura">
+      <p>© 2025–2026 Israel G. Bistrain y Pachi</p>
+      <p>Sin cookies, sin rastreadores, sin JavaScript. <b>Solo HTML y CSS.</b></p>
+    </div>
   </footer>
 </body>
 </html>

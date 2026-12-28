@@ -4,30 +4,46 @@
   <meta charset="UTF-8">
   <title>Sistema de Encriptación Numérico Silueteado</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0e0b">
   <link rel="stylesheet" href="../estilo.css">
 </head>
 <body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <div class="barra-in">
+      <a class="marca" href="../index.html"><b>snufkin</b>@<i>carpa</i>:~$</a>
+      <ul class="nav">
+        <li><a href="../index.html">inicio</a></li>
+        <li><a href="../index.html#entradas" aria-current="page">entradas</a></li>
+        <li><a href="../apps/index.html">apps</a></li>
+        <li><a href="../art-games/index.html">art-games</a></li>
+        <li><a href="sobreelautor.html">sobre mí</a></li>
+      </ul>
+    </div>
+  </header>
   <header>
     <h1>Sistema de Encriptación Numérico Silueteado</h1>
     <p><a href="../index.html">← Volver al inicio</a></p>
   </header>
 
-  <main>
+  <main id="contenido">
     <article>
       <h2>Introducción</h2>
-      <p>La información en nuestros días le brinda poder a cada uno de los seres humanos que habitan nuestro mundo híper – conectado, es por lo anterior que he decidido inventar un sistema de encriptación basado en números y siluetas ya sea para implementar de forma digital o análoga. Este documento menciona las bases del sistema así como la manera en la que se cifra y descifra. La complejidad de éste sistema dependerá únicamente del encriptador así como de las reglas que determine para descencriptar el mensaje.</p>
+      <p>La información en nuestros días le brinda poder a cada uno de los seres humanos que habitan nuestro mundo hiperconectado, es por lo anterior que he decidido inventar un sistema de encriptación basado en números y siluetas ya sea para implementar de forma digital o análoga. Este documento menciona las bases del sistema así como la manera en la que se cifra y descifra. La complejidad de este sistema dependerá únicamente del encriptador así como de las reglas que determine para desencriptar el mensaje.</p>
       <img src="../imagenes/abecedario.png" alt="El abecedario" style="width: 500px; height: auto; border: 2px solid black;">
-      <p>Cada una de las letras tiene un número que las representa, éste número puede variar dependiendo de la complejidad que se desee, por ejemplo: A = 1 o A = 27 / Z = 27 o Z= 1</p>
+      <p>Cada una de las letras tiene un número que las representa, este número puede variar dependiendo de la complejidad que se desee, por ejemplo: A = 1 o A = 27 / Z = 27 o Z= 1</p>
       <img src="../imagenes/formas.png" alt="Las formas / siluetas" style="width: 400px; height: auto; border: 2px solid black;">
-      <p>Cada una de las formas tienen cierta cantidad de líneas que las hace, es decir, un triángulo está formado por 3 líneas: </p>
+      <p>Cada una de las formas tiene cierta cantidad de líneas que las hace, es decir, un triángulo está formado por 3 líneas: </p>
       <img src="../imagenes/triangulo.png" alt="Un triangulo" style="width: 100px; height: auto; border: 2px solid black;">
-      <p>Lo anterior puede parecer obvio, sin embargo es importante para el proceso. En éste sistema los números de las letras y las siluetas se unen para encriptar palabras y llegar al número de cada letra deseada. Por ejemplo tomemos la letra H que es la octava letra del abecedario, por lo tanto: H =8</p>
+      <p>Lo anterior puede parecer obvio, sin embargo es importante para el proceso. En este sistema los números de las letras y las siluetas se unen para encriptar palabras y llegar al número de cada letra deseada. Por ejemplo tomemos la letra H que es la octava letra del abecedario, por lo tanto: H =8</p>
       <p>Se esconderá ese 8 usando las formas dado que:</p>
       <img src="../imagenes/cuadrado1.png" alt="Un primer ejemplo" style="width: 500px; height: auto; border: 2px solid black;">
       <p>Ejemplo práctico: La palabra “HOLA” podría encriptarse de varias maneras:</p>
       <img src="../imagenes/ejemplohola.png" alt="Un segundo ejemplo" style="width: 500px; height: auto; border: 2px solid black;">
-      <p>El sistema, como se mencionó al inicio de éste documento puede acomplejarse dependiendo de la habilidad del encriptador y las operaciones que realice, es decir, para llegar al 8 de la H podemos sumar 5+3 o restar 10-2 o multiplicar 4×2, etc. </p>
+      <p>El sistema, como se mencionó al inicio de este documento puede acomplejarse dependiendo de la habilidad del encriptador y las operaciones que realice, es decir, para llegar al 8 de la H podemos sumar 5+3 o restar 10-2 o multiplicar 4×2, etc. </p>
       <p>Este documento plantea las bases de la encriptación por el método Numérico – Silueteado</p>
+      <h2>La app: Silueteado</h2>
+      <p class="aviso"><strong>// 2026:</strong> el sistema ya tiene app. Con <a href="../apps/silueteado.html">Silueteado</a> puedes cifrar y descifrar mensajes, escribirlos con figuras dentro de figuras, protegerlos con una clave y compartirlos como imagen, archivo o código. Funciona en Android, Windows, Linux y <a href="../apps/silueteado-web/index.html">en el navegador</a>.</p>
       
       
       
@@ -47,8 +63,11 @@
     </article>
   </main>
 
-  <footer>
-    <p><small>© 2025 – Este sitio no usa cookies, rastreadores, JavaScript ni ninguna herramienta de los malosos. Solo HTML y CSS.</small></p>
+  <footer class="pie">
+    <div class="envoltura">
+      <p>© 2025–2026 Israel G. Bistrain y Pachi</p>
+      <p>Sin cookies, sin rastreadores, sin JavaScript. <b>Solo HTML y CSS.</b></p>
+    </div>
   </footer>
 </body>
 </html>

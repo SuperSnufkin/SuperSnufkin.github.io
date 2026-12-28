@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servidor Casero — Apps de Snufkin</title>
+  <meta name="description" content="Convierte un teléfono viejo en tu propia nube, en casa y sin internet.">
+  <meta name="theme-color" content="#0c0e0b">
+  <link rel="stylesheet" href="../estilo.css">
+</head>
+<body class="app" style="--c: #8fcbe8">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <div class="barra-in">
+      <a class="marca" href="../index.html"><b>snufkin</b>@<i>carpa</i>:~$</a>
+      <ul class="nav"><li><a href="../index.html">inicio</a></li><li><a href="../index.html#entradas">entradas</a></li><li><a href="index.html" aria-current="page">apps</a></li><li><a href="../art-games/index.html">art-games</a></li><li><a href="../entradas/sobreelautor.html">sobre mí</a></li></ul>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltura">
+    <p class="miga"><a href="index.html">~/apps</a> / servidor-casero</p>
+
+    <section class="app-hero">
+      <div>
+        <span class="etiqueta">Android · v1.1</span>
+        <h1>Servidor Casero</h1>
+        <p class="bajada">Convierte un teléfono viejo en tu propia nube, en casa y sin internet.</p>
+        <div class="botones">
+          <a class="boton primario" href="https://github.com/SuperSnufkin/SuperSnufkin.github.io/releases/download/servidor-casero-1.1/servidorcasero-1.1.apk" download>⬇ Descargar APK · 6.7 MB</a>
+          
+          <a class="boton" href="#instalar">Cómo instalar</a>
+        </div>
+        <p class="ficha"><span>Android <b>8.0+</b></span><span>versión <b>1.1</b></span><span>sin anuncios · sin cuentas</span></p>
+      </div>
+      <div class="terminal" role="img" aria-label="Resumen de funciones de Servidor Casero">
+          <div class="terminal-cab"><i></i><i></i><i></i><span>servidor-casero — bash</span></div>
+          <pre><span class="t">$</span> servidor-casero --estado
+<span class="v">●</span> encendido · <span class="a">https://servidor-casero.local:8443</span>
+
+  archivos   <span class="v">[ok]</span>  subir · mover · buscar
+  fotos      <span class="v">[ok]</span>  JPEG · RAW · HEIC
+  videos     <span class="v">[ok]</span>  reproducir en el navegador
+  documentos <span class="v">[ok]</span>  PDF · DOCX · XLSX · MD
+  notas      <span class="v">[ok]</span>  markdown con autoguardado
+  papelera   <span class="v">[ok]</span>  30 días
+
+<span class="t"># sin nube ajena, sin internet</span></pre>
+        </div>
+    </section>
+
+    <section class="cuerpo seccion">
+      <div>
+        <h2>Qué es</h2>
+        <p>En lugar de tirar ese teléfono viejo o subir tus fotos a la nube de alguien más, Servidor Casero lo convierte en un servidor dentro de tu casa. Desde la PC, la tableta u otro celular entras con el navegador y tienes tus archivos, fotos, videos y notas.</p>
+<p>Todo funciona sin internet: las librerías de los visores van dentro del APK.</p>
+        <h2>Qué hace</h2>
+        <ul class="funciones">
+<li><b>Archivos</b>: subir archivos o carpetas completas, descargar, renombrar, mover, buscar y eliminar.</li>
+<li><b>Fotos</b>: galería por mes; también muestra RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF…) y HEIC convirtiéndolos en el teléfono.</li>
+<li><b>Videos</b>: reproducción en el navegador con avance y retroceso.</li>
+<li><b>Documentos</b>: visor de PDF, Word, Excel/CSV/ODS y texto o código editable.</li>
+<li><b>Notas en Markdown</b>: con autoguardado, guardadas como archivos .md.</li>
+<li><b>Papelera</b>: lo eliminado se guarda 30 días y se puede restaurar.</li>
+<li><b>Conexión segura</b>: HTTPS con usuario y contraseña, dirección fija servidor-casero.local y QR para conectarte; también puede crear su propia red si no hay Wi-Fi.</li>
+        </ul>
+        <div id="capturas"></div>
+        <h2 id="instalar">Cómo instalar</h2>
+        <ol class="pasos">
+<li>Descarga <code>servidorcasero-1.1.apk</code> desde el botón de esta página, en el teléfono donde la vas a usar.</li>
+<li>Ábrelo. Android te pedirá permitir «instalar apps de origen desconocido» para tu navegador o gestor de archivos; acéptalo solo para esta instalación.</li>
+<li>Pulsa Instalar y abre la app.</li>
+<li>Abre Servidor Casero, crea tu usuario y contraseña (mínimo 10 caracteres) y da los permisos que pide: acceso a archivos, notificación y batería sin restricciones.</li>
+<li>Desde otro equipo en la misma red abre https://servidor-casero.local:8443 o escanea el QR que muestra la app.</li>
+        </ol>
+        
+      </div>
+
+      <aside class="descarga" aria-label="Descarga">
+        <h2>Descargar</h2>
+        <a class="boton primario" href="https://github.com/SuperSnufkin/SuperSnufkin.github.io/releases/download/servidor-casero-1.1/servidorcasero-1.1.apk" download>⬇ servidorcasero-1.1.apk</a>
+        
+        <dl>
+          <dt>tamaño</dt><dd>6.7 MB</dd>
+          <dt>requiere</dt><dd>Android 8.0 o superior</dd>
+          <dt>permisos</dt><dd>acceso a archivos, notificaciones, red local y ubicación (solo Android 12 o menor, para crear la red propia)</dd>
+          
+        </dl>
+        <p class="hash"><b>SHA-256</b>b039c3c9f1c4b7d3445c971e1c925f0829a4cfb16233bc6e10177b29c93af4c1</p>
+      </aside>
+    </section>
+
+    <section class="seccion">
+      <div class="seccion-cab"><h2>Otras apps</h2><a href="index.html">ver todas →</a></div>
+      <nav class="otras" aria-label="Otras apps"><a href="silueteado.html">Silueteado</a><a href="voz-guia.html">Voz Guía</a><a href="studiovlogger.html">StudioVlogger</a><a href="streetbw.html">StreetBW</a><a href="pachis-music-player.html">Pachis Music Player</a><a href="pachimicroos.html">PachiMicroOS</a><a href="rollo.html">Rollo</a></nav>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="envoltura">
+      <p>© 2025–2026 Israel G. Bistrain y Pachi</p>
+      <p>Sin cookies, sin rastreadores, sin JavaScript. <b>Solo HTML y CSS.</b></p>
+    </div>
+  </footer>
+</body>
+</html>
