@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LibreDuino — Apps de Snufkin</title>
+  <meta name="description" content="Programa tu Arduino y tu ESP32 desde el teléfono. Escribes, compilas y subes por cable, sin computadora y con software libre.">
+  <meta name="theme-color" content="#0c0e0b">
+  <link rel="stylesheet" href="../estilo.css">
+</head>
+<body class="app" style="--c: #e8b44c">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <div class="barra-in">
+      <a class="marca" href="../index.html"><b>snufkin</b>@<i>carpa</i>:~$</a>
+      <ul class="nav"><li><a href="../index.html">inicio</a></li><li><a href="../index.html#entradas">entradas</a></li><li><a href="index.html" aria-current="page">apps</a></li><li><a href="../art-games/index.html">art-games</a></li><li><a href="../entradas/sobreelautor.html">sobre mí</a></li></ul>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltura">
+    <p class="miga"><a href="index.html">~/apps</a> / libreduino</p>
+
+    <section class="app-hero">
+      <div>
+        <span class="etiqueta">Android · v1.1</span>
+        <h1>LibreDuino</h1>
+        <p class="bajada">Programa tu Arduino y tu ESP32 desde el teléfono. Escribes, compilas y subes por cable, sin computadora y con software libre.</p>
+        <div class="botones">
+          <a class="boton primario" href="https://github.com/SuperSnufkin/SuperSnufkin.github.io/releases/download/libreduino-1.1/libreduino-1.1.apk" download>⬇ Descargar APK · 121.7 MB</a>
+          <a class="boton" href="#capturas">Ver capturas</a>
+        </div>
+        <p class="ficha"><span>Android <b>8.0+</b></span><span>versión <b>1.1</b></span><span>sin anuncios · español</span></p>
+      </div>
+      <div class="vitrina"><img src="capturas/libreduino-1.jpg" alt="Editor con un programa que mide distancias y los botones Verificar y Subir" width="588" height="1280"><img src="capturas/libreduino-2.jpg" alt="Lista de ejemplos por tema" width="588" height="1280"></div>
+    </section>
+
+    <section class="cuerpo seccion">
+      <div>
+        <h2>Qué es</h2>
+        <p>LibreDuino es un entorno de programación completo que cabe en el teléfono. El compilador va dentro de la app, así que tu programa no sale de tu dispositivo: conectas la placa con un adaptador OTG, tocas <em>Subir</em> y listo.</p>
+        <p>Lo hice como alternativa libre para quien quiere aprender electrónica y no tiene computadora a la mano.</p>
+        <h2>Qué hace</h2>
+        <ul class="funciones">
+<li><b>Arduino y ESP32 en una sola app</b>: Uno, Nano y otras placas AVR, además de la familia ESP32.</li>
+<li><b>Reconoce la placa</b>: al conectarla detecta cuál es. Si es un ESP32, te ofrece descargar el soporte oficial de Espressif.</li>
+<li><b>Errores explicados</b>: los mensajes del compilador, en español y con la línea marcada.</li>
+<li><b>Bibliotecas</b>: busca en el catálogo de Arduino o agrega un ZIP.</li>
+<li><b>Monitor</b>: lee lo que escribe tu placa, en texto o en gráfica.</li>
+<li><b>21 ejemplos</b>: de un LED que parpadea a un servidor web en el ESP32.</li>
+        </ul>
+        <div id="capturas"><h2>Capturas</h2>
+        <div class="galeria"><a href="capturas/libreduino-1.jpg"><img src="capturas/libreduino-1.jpg" alt="Editor con un programa que mide distancias y los botones Verificar y Subir" width="588" height="1280" loading="lazy"></a><a href="capturas/libreduino-2.jpg"><img src="capturas/libreduino-2.jpg" alt="Lista de ejemplos por tema" width="588" height="1280" loading="lazy"></a><a href="capturas/libreduino-3.jpg"><img src="capturas/libreduino-3.jpg" alt="Menú para elegir la placa" width="588" height="1280" loading="lazy"></a></div>
+        <p class="galeria-nota">desliza → · toca una captura para verla completa</p></div>
+        <h2 id="instalar">Cómo instalar</h2>
+        <ol class="pasos">
+<li>Descarga <code>libreduino-1.1.apk</code> desde el botón de esta página, en el teléfono donde la vas a usar.</li>
+<li>Ábrelo. Android te pedirá permitir «instalar apps de origen desconocido» para tu navegador o gestor de archivos; acéptalo solo para esta instalación.</li>
+<li>Conecta la placa con un cable USB de datos y un adaptador OTG, y acepta el permiso.</li>
+<li>Empieza con el ejemplo Parpadeo.</li>
+<li>Para ESP32 necesitas un teléfono de 64 bits y unos 700 MB libres. La primera vez se descargan de 100 a 140 MB. Si la placa no responde, mantén presionado su botón BOOT mientras subes.</li>
+        </ol>
+        <p class="aviso"><strong>// ojo:</strong> la comparé con las herramientas oficiales y con placas emuladas, pero falta probarla en más placas reales. Si algo falla, cuéntame qué placa usas.</p>
+        <p class="aviso"><strong>// nota:</strong> LibreDuino es un proyecto independiente. Arduino es una marca de Arduino S.r.l. y ESP32, de Espressif Systems. Las licencias del compilador y las bibliotecas están en Ajustes → Licencias.</p>
+      </div>
+
+      <aside class="descarga" aria-label="Descarga">
+        <h2>Descargar</h2>
+        <a class="boton primario" href="https://github.com/SuperSnufkin/SuperSnufkin.github.io/releases/download/libreduino-1.1/libreduino-1.1.apk" download>⬇ libreduino-1.1.apk</a>
+        <dl>
+          <dt>tamaño</dt><dd>121.7 MB</dd>
+          <dt>requiere</dt><dd>Android 8.0 o superior</dd>
+          <dt>permisos</dt><dd>internet, para bibliotecas y soporte de ESP32</dd>
+          <dt>licencia</dt><dd>GPL v3</dd>
+        </dl>
+        <p class="hash"><b>SHA-256</b>17f587b72cd0fbaf9144c51e9174b2bfcebd08ebc93d1b9d4250dd97aa375b6b</p>
+      </aside>
+    </section>
+
+    <section class="seccion">
+      <div class="seccion-cab"><h2>Otras apps</h2><a href="index.html">ver todas →</a></div>
+      <nav class="otras" aria-label="Otras apps"><a href="lomometro.html">Lomómetro</a><a href="stickerpuente.html">StickerPuente</a><a href="pachiprocam.html">PachiPROCam</a><a href="silueteado.html">Silueteado</a><a href="voz-guia.html">Voz Guía</a><a href="rollo.html">Rollo</a><a href="studiovlogger.html">StudioVlogger</a><a href="streetbw.html">StreetBW</a><a href="servidor-casero.html">Servidor Casero</a><a href="pachis-music-player.html">Pachis Music Player</a><a href="pachimicroos.html">PachiMicroOS</a></nav>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="envoltura">
+      <p>© 2025–2026 Israel G. Bistrain y Pachi</p>
+      <p>Sin cookies, sin rastreadores, sin JavaScript. <b>Solo HTML y CSS.</b></p>
+    </div>
+  </footer>
+</body>
+</html>
