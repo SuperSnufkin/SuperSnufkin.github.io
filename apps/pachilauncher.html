@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PachiLauncher — Apps de Snufkin</title>
+  <meta name="description" content="La pantalla de inicio de tu teléfono, como si todo corriera sobre PachiMicroOS: recuadros, letra de terminal y una barra que obedece comandos.">
+  <meta name="theme-color" content="#0c0e0b">
+  <link rel="stylesheet" href="../estilo.css">
+</head>
+<body class="app" style="--c: #35e04a">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <div class="barra-in">
+      <a class="marca" href="../index.html"><b>snufkin</b>@<i>carpa</i>:~$</a>
+      <ul class="nav"><li><a href="../index.html">inicio</a></li><li><a href="../index.html#entradas">entradas</a></li><li><a href="index.html" aria-current="page">apps</a></li><li><a href="../art-games/index.html">art-games</a></li><li><a href="../entradas/sobreelautor.html">sobre mí</a></li></ul>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltura">
+    <p class="miga"><a href="index.html">~/apps</a> / pachilauncher</p>
+
+    <section class="app-hero">
+      <div>
+        <span class="etiqueta">Android · v1.0.3</span>
+        <h1>PachiLauncher</h1>
+        <p class="bajada">La pantalla de inicio de tu teléfono, como si todo corriera sobre PachiMicroOS: recuadros, letra de terminal y una barra que obedece comandos.</p>
+        <div class="botones">
+          <a class="boton primario" href="https://github.com/SuperSnufkin/SuperSnufkin.github.io/releases/download/pachilauncher-1.0.3/PachiLauncher-1.0.3.apk" download>⬇ Descargar APK · 919 KB</a>
+          <a class="boton" href="#instalar">Cómo instalar</a>
+        </div>
+        <p class="ficha"><span>Android <b>8.0+</b></span><span>versión <b>1.0.3</b></span><span>sin anuncios · sin cuentas</span></p>
+      </div>
+      <div class="vitrina"><img src="capturas/pachilauncher-1.jpg" alt="Espacio 1: reloj, carpetas, calendario, gráfica del clima y música" width="720" height="1600"><img src="capturas/pachilauncher-2.jpg" alt="Espacio 2: tablero con la hora, Pachito en ASCII y datos del sistema" width="720" height="1600"></div>
+    </section>
+
+    <section class="cuerpo seccion">
+      <div>
+        <h2>Qué es</h2>
+        <p>PachiLauncher reemplaza la pantalla de inicio de Android. Tus apps siguen siendo las mismas, pero sus íconos se pintan del color del tema y todo se acomoda en recuadros, como en una terminal de Linux.</p>
+        <p>Nació de <a href="pachimicroos.html">PachiMicroOS</a> y está inspirado en <a href="https://github.com/SimonSchubert/omalauncher">Omalauncher</a>. El código está escrito desde cero, con ayuda de Claude y sin bibliotecas externas.</p>
+        <h2>Qué hace</h2>
+        <ul class="funciones">
+<li><b>Barra <code>~ $</code></b>: abre apps, hace cuentas como <code>12*8.5</code> y entiende comandos: <code>tema ambar</code>, <code>wifi</code>, <code>ayuda</code>.</li>
+<li><b>Ocho temas</b>: los mismos de PachiMicroOS: hacker, ambar, dos, red, candy, gold, lime y cyan.</li>
+<li><b>Mosaicos</b>: reloj, calendario, clima con gráfica, música, tablero Pachi, sistema y Pachito en ASCII.</li>
+<li><b>Hora Bistrain</b>: con horas de 50 minutos, junto a la hora normal.</li>
+<li><b>Carpetas que se llenan solas</b>: propone dónde va cada app y tú decides si aceptas.</li>
+<li><b>Varios espacios</b>: desliza a los lados para cambiar. Todo se mueve manteniendo presionado.</li>
+<li><b>Widgets de Android</b>: también caben los de tus otras apps.</li>
+        </ul>
+        <div id="capturas"><h2>Capturas</h2>
+        <div class="galeria"><a href="capturas/pachilauncher-1.jpg"><img src="capturas/pachilauncher-1.jpg" alt="Espacio 1: reloj, carpetas, calendario, gráfica del clima y música" width="720" height="1600" loading="lazy"></a><a href="capturas/pachilauncher-2.jpg"><img src="capturas/pachilauncher-2.jpg" alt="Espacio 2: tablero con la hora, Pachito en ASCII y datos del sistema" width="720" height="1600" loading="lazy"></a><a href="capturas/pachilauncher-3.jpg"><img src="capturas/pachilauncher-3.jpg" alt="Buscador con la lista de apps" width="720" height="1600" loading="lazy"></a><a href="capturas/pachilauncher-4.jpg"><img src="capturas/pachilauncher-4.jpg" alt="La barra de comandos con los ocho temas" width="720" height="1600" loading="lazy"></a></div>
+        <p class="galeria-nota">desliza → · toca una captura para verla completa · tomadas en un Android 14 simulado</p></div>
+        <h2 id="instalar">Cómo instalar</h2>
+        <ol class="pasos">
+<li>Descarga <code>PachiLauncher-1.0.3.apk</code> desde el botón de esta página, en el equipo donde la vas a usar.</li>
+<li>Ábrelo. Android te pedirá permitir «instalar apps de origen desconocido» para tu navegador o gestor de archivos; acéptalo solo para esta instalación.</li>
+<li>Presiona el botón de inicio y elige PachiLauncher. Para volver al de antes, cámbialo en Ajustes → Apps → App de inicio.</li>
+<li>Acepta «completar carpetas» si quieres que acomode tus apps por ti.</li>
+        </ol>
+        <p class="aviso"><strong>// privacidad:</strong> no tiene cuentas ni rastreadores. Solo usa internet para el clima, y a Open-Meteo le manda la ciudad que elegiste, no tu ubicación.</p>
+        <p class="aviso"><strong>// nota:</strong> esta versión controla la música, pero no lee tus notificaciones. En el código hay otra variante, «completa», que sí muestra los avisos.</p>
+        <p class="aviso"><strong>// Xiaomi:</strong> con launchers externos, HyperOS puede desactivar los gestos de pantalla completa. Con botones funciona sin problema.</p>
+
+      </div>
+
+      <aside class="descarga" aria-label="Descarga">
+        <h2>Descargar</h2>
+        <a class="boton primario" href="https://github.com/SuperSnufkin/SuperSnufkin.github.io/releases/download/pachilauncher-1.0.3/PachiLauncher-1.0.3.apk" download>⬇ PachiLauncher-1.0.3.apk</a>
+        <a class="boton" href="https://github.com/SuperSnufkin/SuperSnufkin.github.io/releases/download/pachilauncher-1.0.3/PachiLauncher-1.0.3-codigo.zip" download>⬇ código fuente · ZIP · 166 KB</a>
+        <dl>
+          <dt>tamaño</dt><dd>919 KB</dd>
+          <dt>requiere</dt><dd>Android 8.0 o superior</dd>
+          <dt>permisos</dt><dd>internet, para el clima</dd>
+          <dt>licencia</dt><dd>GPL v3</dd>
+        </dl>
+        <p class="hash"><b>SHA-256 · APK</b>4df99d14ad37337e0b774305adbd80c1686be7dc08d7acc4345f65f62e4b8699</p>
+        <p class="hash"><b>SHA-256 · Código</b>490fe38fdf5e7510812ef2262073ebfa88008be47f57e222a15bc4bb538167d1</p>
+      </aside>
+    </section>
+
+    <section class="seccion">
+      <div class="seccion-cab"><h2>Otras apps</h2><a href="index.html">ver todas →</a></div>
+      <nav class="otras" aria-label="Otras apps"><a href="libretalk.html">LibreTalk</a><a href="ensayo.html">Ensayo</a><a href="escritorio-libre.html">Escritorio Libre</a><a href="pachisecurestreet.html">PachiSecureStreet</a><a href="lomometro.html">Lomómetro</a><a href="pachideskcloud.html">PachiDeskCloud</a><a href="libreduino.html">LibreDuino</a><a href="stickerpuente.html">StickerPuente</a><a href="pachiprocam.html">PachiPROCam</a><a href="silueteado.html">Silueteado</a><a href="voz-guia.html">Voz Guía</a><a href="rollo.html">Rollo</a><a href="studiovlogger.html">StudioVlogger</a><a href="streetbw.html">StreetBW</a><a href="servidor-casero.html">Servidor Casero</a><a href="pachis-music-player.html">Pachis Music Player</a><a href="pachimicroos.html">PachiMicroOS</a></nav>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="envoltura">
+      <p>© 2025–2026 Israel G. Bistrain y Pachi</p>
+      <p>Sin cookies, sin rastreadores, sin JavaScript. <b>Solo HTML y CSS.</b></p>
+    </div>
+  </footer>
+</body>
+</html>

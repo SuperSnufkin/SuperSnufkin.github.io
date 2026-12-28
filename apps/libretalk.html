@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LibreTalk — Apps de Snufkin</title>
+  <meta name="description" content="Un chat que funciona sin internet y sin señal. Tu mensaje brinca de teléfono en teléfono por Bluetooth hasta llegar a su destino.">
+  <meta name="theme-color" content="#0c0e0b">
+  <link rel="stylesheet" href="../estilo.css">
+</head>
+<body class="app" style="--c: #6e95ff">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <div class="barra-in">
+      <a class="marca" href="../index.html"><b>snufkin</b>@<i>carpa</i>:~$</a>
+      <ul class="nav"><li><a href="../index.html">inicio</a></li><li><a href="../index.html#entradas">entradas</a></li><li><a href="index.html" aria-current="page">apps</a></li><li><a href="../art-games/index.html">art-games</a></li><li><a href="../entradas/sobreelautor.html">sobre mí</a></li></ul>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltura">
+    <p class="miga"><a href="index.html">~/apps</a> / libretalk</p>
+
+    <section class="app-hero">
+      <div>
+        <span class="etiqueta">Android · v1.3</span>
+        <h1>LibreTalk</h1>
+        <p class="bajada">Un chat que funciona sin internet y sin señal. Tu mensaje brinca de teléfono en teléfono por Bluetooth hasta llegar a su destino.</p>
+        <div class="botones">
+          <a class="boton primario" href="https://github.com/SuperSnufkin/SuperSnufkin.github.io/releases/download/libretalk-1.3/LibreTalk-1.3.apk" download>⬇ Descargar APK · 890 KB</a>
+          <a class="boton" href="#instalar">Cómo instalar</a>
+        </div>
+        <p class="ficha"><span>Android <b>8.0+</b></span><span>versión <b>1.3</b></span><span>sin anuncios · sin cuentas</span></p>
+      </div>
+      <div class="vitrina"><img src="capturas/libretalk-1.jpg" alt="Lista de chats con cinco personas en la red" width="720" height="1561"><img src="capturas/libretalk-3.jpg" alt="Un grupo cifrado en modo oscuro, con una nota de voz que llegó en dos saltos" width="720" height="1561"></div>
+    </section>
+
+    <section class="cuerpo seccion">
+      <div>
+        <h2>Qué es</h2>
+        <p>La idea viene de las redes LoRa, pero con lo que ya traemos en el bolsillo: cada teléfono con LibreTalk es un nodo que repite los mensajes de los demás y los lleva un poco más lejos. Entre más personas la usen, más grande es la red.</p>
+        <p>No pide número, correo ni cuenta. Solo tu nombre. La hice con ayuda de Claude.</p>
+        <h2>Qué hace</h2>
+        <ul class="funciones">
+<li><b>Texto y notas de voz</b>: también fotos y documentos de hasta 2 MB.</li>
+<li><b>Canal público</b>: para saludar a quien esté en la red. Lo lee cualquiera.</li>
+<li><b>Grupos con clave</b>: entra solo quien tenga el nombre y la clave.</li>
+<li><b>Mensajes privados</b>: cifrados entre dos personas. Los teléfonos de en medio los pasan sin poder leerlos.</li>
+<li><b>Mapa de la red</b>: quién está junto a ti y quién está a dos o tres saltos.</li>
+<li><b>Guarda y entrega</b>: si alguien se desconecta, su mensaje lo espera y sale cuando vuelve.</li>
+        </ul>
+        <div id="capturas"><h2>Capturas</h2>
+        <div class="galeria"><a href="capturas/libretalk-1.jpg"><img src="capturas/libretalk-1.jpg" alt="Lista de chats con cinco personas en la red" width="720" height="1561" loading="lazy"></a><a href="capturas/libretalk-2.jpg"><img src="capturas/libretalk-2.jpg" alt="Mapa de la red: tú al centro y cada anillo es un salto más" width="720" height="1561" loading="lazy"></a><a href="capturas/libretalk-3.jpg"><img src="capturas/libretalk-3.jpg" alt="Un grupo cifrado en modo oscuro, con una nota de voz que llegó en dos saltos" width="720" height="1561" loading="lazy"></a><a href="capturas/libretalk-4.jpg"><img src="capturas/libretalk-4.jpg" alt="Crear un grupo con nombre y clave" width="720" height="1561" loading="lazy"></a></div>
+        <p class="galeria-nota">desliza → · toca una captura para verla completa · hechas en computadora con personas y mensajes de ejemplo</p></div>
+        <h2 id="instalar">Cómo instalar</h2>
+        <ol class="pasos">
+<li>Descarga <code>LibreTalk-1.3.apk</code> desde el botón de esta página, en el equipo donde la vas a usar.</li>
+<li>Ábrelo. Android te pedirá permitir «instalar apps de origen desconocido» para tu navegador o gestor de archivos; acéptalo solo para esta instalación.</li>
+<li>Escribe tu nombre y permite «dispositivos cercanos». En Android 11 o anterior también pide la ubicación, porque el sistema la exige para buscar por Bluetooth.</li>
+<li>Pide a alguien que abra LibreTalk a menos de 10 metros. Puede tardar medio minuto en aparecer.</li>
+<li>En Ajustes toca «Quitar límite de batería», para que siga siendo parte de la red con la pantalla apagada.</li>
+        </ol>
+        <p class="aviso"><strong>// no es para emergencias:</strong> un mensaje solo llega si hay teléfonos con LibreTalk en el camino.</p>
+        <p class="aviso"><strong>// en desarrollo:</strong> el cifrado no ha pasado por una auditoría y la app todavía necesita más pruebas entre teléfonos reales. Si algo falla, cuéntame en Mastodon.</p>
+        <p class="aviso"><strong>// privacidad:</strong> la app no tiene permiso de internet, así que nada sale a un servidor. Quien esté cerca sí puede notar que la usas.</p>
+
+      </div>
+
+      <aside class="descarga" aria-label="Descarga">
+        <h2>Descargar</h2>
+        <a class="boton primario" href="https://github.com/SuperSnufkin/SuperSnufkin.github.io/releases/download/libretalk-1.3/LibreTalk-1.3.apk" download>⬇ LibreTalk-1.3.apk</a>
+        
+        <dl>
+          <dt>tamaño</dt><dd>890 KB</dd>
+          <dt>requiere</dt><dd>Android 8.0 o superior y Bluetooth</dd>
+          <dt>permisos</dt><dd>dispositivos cercanos, micrófono y notificaciones</dd>
+          <dt>cifrado</dt><dd>AES-GCM en grupos y privados</dd>
+          <dt>internet</dt><dd>no lo usa</dd>
+        </dl>
+        <p class="hash"><b>SHA-256 · APK</b>30047edf5e0b4ba474e9804ca184b33e16ec703bd0e4331a1f34c475cdc8549b</p>
+      </aside>
+    </section>
+
+    <section class="seccion">
+      <div class="seccion-cab"><h2>Otras apps</h2><a href="index.html">ver todas →</a></div>
+      <nav class="otras" aria-label="Otras apps"><a href="pachilauncher.html">PachiLauncher</a><a href="ensayo.html">Ensayo</a><a href="escritorio-libre.html">Escritorio Libre</a><a href="pachisecurestreet.html">PachiSecureStreet</a><a href="lomometro.html">Lomómetro</a><a href="pachideskcloud.html">PachiDeskCloud</a><a href="libreduino.html">LibreDuino</a><a href="stickerpuente.html">StickerPuente</a><a href="pachiprocam.html">PachiPROCam</a><a href="silueteado.html">Silueteado</a><a href="voz-guia.html">Voz Guía</a><a href="rollo.html">Rollo</a><a href="studiovlogger.html">StudioVlogger</a><a href="streetbw.html">StreetBW</a><a href="servidor-casero.html">Servidor Casero</a><a href="pachis-music-player.html">Pachis Music Player</a><a href="pachimicroos.html">PachiMicroOS</a></nav>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="envoltura">
+      <p>© 2025–2026 Israel G. Bistrain y Pachi</p>
+      <p>Sin cookies, sin rastreadores, sin JavaScript. <b>Solo HTML y CSS.</b></p>
+    </div>
+  </footer>
+</body>
+</html>
