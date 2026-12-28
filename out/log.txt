@@ -1,0 +1,19 @@
+restarting adbd as root
+== Escritorio Libre
+Performing Streamed Install
+Success
+Starting: Intent { cmp=libre.escritorio/.StartActivity }
+libre.escritorio pid=7198
+Success
+toque Aplicaciones|Menú
+Starting: Intent { cmp=libre.escritorio/.FilesActivity }
+Starting: Intent { cmp=libre.escritorio/.MonitorActivity }
+Starting: Intent { cmp=libre.escritorio/.CalcActivity }
+Starting: Intent { cmp=libre.escritorio/.SettingsActivity }
+Starting: Intent { cmp=libre.escritorio/.EditorActivity }
+libre.escritorio pid=7198
+== Ensayo
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.ensayo/.Main }
+app.ensayo pid=8688
