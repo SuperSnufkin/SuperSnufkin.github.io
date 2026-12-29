@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pachi Monitor — Apps de Snufkin</title>
+  <meta name="description" content="Tu teléfono o tableta como segundo monitor, solo con el cable USB. Con toque y sonido, sin Wi-Fi.">
+  <meta name="theme-color" content="#0c0e0b">
+  <link rel="stylesheet" href="../estilo.css">
+</head>
+<body class="app" style="--c: #ffb238">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <div class="barra-in">
+      <a class="marca" href="../index.html"><b>snufkin</b>@<i>carpa</i>:~$</a>
+      <ul class="nav"><li><a href="../index.html">inicio</a></li><li><a href="../index.html#entradas">entradas</a></li><li><a href="index.html" aria-current="page">apps</a></li><li><a href="../art-games/index.html">art-games</a></li><li><a href="../entradas/sobreelautor.html">sobre mí</a></li></ul>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltura">
+    <p class="miga"><a href="index.html">~/apps</a> / pachimonitor</p>
+
+    <section class="app-hero">
+      <div>
+        <span class="etiqueta">Android + Linux · v1.2</span>
+        <h1>Pachi Monitor</h1>
+        <p class="bajada">Tu teléfono o tableta como segundo monitor, solo con el cable USB. Con toque y sonido, sin Wi-Fi.</p>
+        <div class="botones">
+          <a class="boton primario" href="https://github.com/SuperSnufkin/SuperSnufkin.github.io/releases/download/pachimonitor-1.2/pachimonitor-1.1.apk" download>⬇ APK para el teléfono · 795 KB</a>
+          <a class="boton primario" href="https://github.com/SuperSnufkin/SuperSnufkin.github.io/releases/download/pachimonitor-1.2/pachimonitor_1.2_all.deb" download>⬇ Programa para Debian · 24 KB</a>
+          <a class="boton" href="#instalar">Cómo instalar</a>
+        </div>
+        <p class="ficha"><span>Android <b>8.0+</b></span><span>Linux con escritorio <b>X11</b></span><span>sin anuncios · sin cuentas</span></p>
+      </div>
+      <div class="vitrina"><img class="h" src="capturas/pachimonitor-1.jpg" alt="Una laptop y un teléfono unidos por un cable: el escritorio sigue en la pantalla del teléfono" width="1280" height="720"></div>
+    </section>
+
+    <section class="cuerpo seccion">
+      <div>
+        <h2>Qué es</h2>
+        <p>Conectas el cable y tu teléfono o tableta se vuelve otra pantalla de la computadora. No es una copia: puedes pasar el mouse, arrastrar una ventana y dejarla ahí mientras trabajas en la grande.</p>
+        <p>Son dos piezas: una app en el Android y un programa pequeño en la computadora. No hace falta root, ni depuración USB, ni que haya internet.</p>
+
+        <h2 id="historia">Cómo nació</h2>
+        <p>Quería una app ligera que con solo conectar el cable USB convirtiera el teléfono en segundo monitor. La hice con ayuda de Claude el 28 de diciembre de 2026, probando en mi Xiaomi y en una Mac con Debian 13 y XFCE. No salió a la primera:</p>
+        <ul class="funciones">
+<li><b>1.0</b>: el teléfono se conectó, pero la pantalla se quedó en negro.</li>
+<li><b>1.1</b>: ya se veía, aunque era solo un espejo. Linux no encontraba en esa Mac ningún puerto de video libre donde poner otra pantalla.</li>
+<li><b>1.2</b>: el programa ahora usa una tarjeta de video virtual, evdi. Con eso el escritorio reconoce el teléfono como un monitor de verdad, y por fin funcionó.</li>
+        </ul>
+
+        <h2>Qué hace</h2>
+        <ul class="funciones">
+<li><b>Una pantalla más</b>: aparece en tu escritorio como cualquier monitor. La pones a la derecha, a la izquierda, arriba o abajo.</li>
+<li><b>Se conecta sola</b>: la primera vez aceptas el permiso; después basta con enchufar el cable.</li>
+<li><b>Toque como mouse</b>: tocas para hacer clic, arrastras, mantienes presionado para el clic derecho y deslizas dos dedos para subir o bajar.</li>
+<li><b>Sonido</b>: puedes mandar el audio de la computadora al teléfono, y al desconectar regresa a su lugar.</li>
+<li><b>Letras a tu medida</b>: grande, medio, chico o a toda la resolución de la pantalla.</li>
+<li><b>Ligera</b>: si nada se mueve en esa pantalla, casi no gasta procesador.</li>
+<li><b>De Android a Android</b>: también puede duplicar un teléfono en otro. Esta parte es experimental.</li>
+        </ul>
+        <div id="capturas"><h2>Capturas</h2>
+        <div class="galeria"><a href="capturas/pachimonitor-2.jpg"><img src="capturas/pachimonitor-2.jpg" alt="Inicio de la app: tamaño de las letras, toque y sonido" width="786" height="1704" loading="lazy"></a><a href="capturas/pachimonitor-3.jpg"><img src="capturas/pachimonitor-3.jpg" alt="Código abierto en la pantalla del teléfono" width="1600" height="720" loading="lazy"></a></div>
+        <p class="galeria-nota">desliza → · toca una captura para verla completa · hechas en una computadora de prueba con XFCE</p></div>
+
+        <h2 id="instalar">Cómo instalar</h2>
+        <ol class="pasos">
+<li>En el teléfono, descarga e instala <code>pachimonitor-1.1.apk</code>. Android te pedirá permitir «instalar apps de origen desconocido»; acéptalo solo para esta instalación.</li>
+<li>En la computadora, descarga <code>pachimonitor_1.2_all.deb</code> y abre una terminal en la carpeta donde quedó.</li>
+<li>Prepara el sistema: <code>sudo apt install linux-image-amd64 linux-headers-amd64</code></li>
+<li>Instala el programa: <code>sudo apt install evdi-dkms ./pachimonitor_1.2_all.deb</code></li>
+<li>Reinicia la computadora. Es necesario para que cargue el monitor virtual.</li>
+<li>Abre <b>Pachi Monitor</b> en el menú, conecta el cable y elige <b>Siempre</b>. Acepta también el aviso del teléfono.</li>
+        </ol>
+        <p>Si XFCE abre su ventana de pantallas, ciérrala sin cambiar nada.</p>
+        <p class="aviso"><strong>// si solo duplica la pantalla:</strong> casi siempre falta reiniciar o el sistema arrancó con un kernel anterior. El botón <b>Diagnóstico</b> guarda un archivo que dice en qué paso falló.</p>
+        <p class="aviso"><strong>// probado en:</strong> un Xiaomi con Android 16 y una Mac con Debian 13 y XFCE. En otros equipos debería funcionar, pero aún no lo he visto. Con Wayland está sin probar.</p>
+        <p class="aviso"><strong>// Windows:</strong> el programa ya está escrito y viene en el código fuente, pero falta probarlo en un equipo real antes de ponerlo aquí. Para macOS todavía no hay.</p>
+        <p class="aviso"><strong>// para fotógrafos:</strong> sirve para ver y ordenar fotos. El color va comprimido y sin calibrar, así que no lo uses para la corrección final.</p>
+        <p class="aviso"><strong>// privacidad:</strong> la imagen y el sonido viajan solo por el cable. No hay cuentas, rastreadores ni servidores.</p>
+      </div>
+
+      <aside class="descarga" aria-label="Descarga">
+        <h2>Descargar</h2>
+        <a class="boton primario" href="https://github.com/SuperSnufkin/SuperSnufkin.github.io/releases/download/pachimonitor-1.2/pachimonitor-1.1.apk" download>⬇ pachimonitor-1.1.apk</a>
+        <a class="boton primario" href="https://github.com/SuperSnufkin/SuperSnufkin.github.io/releases/download/pachimonitor-1.2/pachimonitor_1.2_all.deb" download>⬇ pachimonitor_1.2_all.deb</a>
+        <a class="boton" href="https://github.com/SuperSnufkin/SuperSnufkin.github.io/releases/download/pachimonitor-1.2/pachimonitor-1.2-codigo.zip" download>⬇ código fuente · ZIP · 119 KB</a>
+        <dl>
+          <dt>tamaño</dt><dd>795 KB + 24 KB</dd>
+          <dt>requiere</dt><dd>Android 8.0 o superior, cable USB de datos y Debian 13 o similar</dd>
+          <dt>permisos</dt><dd>usar el cable; micrófono y notificaciones solo si envías tu pantalla a otro Android</dd>
+          <dt>licencia</dt><dd>GPL v3</dd>
+        </dl>
+        <p class="hash"><b>SHA-256 · APK</b>44d50abc500827a8f334b2c88d95caa22199e50e231fd722a2f9b36c5b732e34</p>
+        <p class="hash"><b>SHA-256 · Debian</b>e371a53ce28be917e2d772b1774b8e0d47fe444198b10d2d375bb1687dfd7e8d</p>
+        <p class="hash"><b>SHA-256 · Código</b>417717a1c6afc5702448a74c273fe5838f8ca141f52cd71006497b1c098314ea</p>
+      </aside>
+    </section>
+
+    <section class="seccion">
+      <div class="seccion-cab"><h2>Otras apps</h2><a href="index.html">ver todas →</a></div>
+      <nav class="otras" aria-label="Otras apps"><a href="pachisecurestreet.html">PachiSecureStreet</a><a href="pachilauncher.html">PachiLauncher</a><a href="libretalk.html">LibreTalk</a><a href="ensayo.html">Ensayo</a><a href="escritorio-libre.html">Escritorio Libre</a><a href="lomometro.html">Lomómetro</a><a href="pachideskcloud.html">PachiDeskCloud</a><a href="libreduino.html">LibreDuino</a><a href="stickerpuente.html">StickerPuente</a><a href="pachiprocam.html">PachiPROCam</a><a href="silueteado.html">Silueteado</a><a href="voz-guia.html">Voz Guía</a><a href="rollo.html">Rollo</a><a href="studiovlogger.html">StudioVlogger</a><a href="streetbw.html">StreetBW</a><a href="servidor-casero.html">Servidor Casero</a><a href="pachis-music-player.html">Pachis Music Player</a><a href="pachimicroos.html">PachiMicroOS</a></nav>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="envoltura">
+      <p>© 2025–2026 Israel G. Bistrain y Pachi</p>
+      <p>Sin cookies, sin rastreadores, sin JavaScript. <b>Solo HTML y CSS.</b></p>
+    </div>
+  </footer>
+</body>
+</html>
