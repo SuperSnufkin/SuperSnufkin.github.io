@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es" style="--propio:#C2410C">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; connect-src 'none'">
+<title>PachiGrabadora</title>
+<link rel="stylesheet" href="comun.css"><link rel="stylesheet" href="grabadora.css">
+</head>
+<body>
+<main class="pantalla" id="principal">
+  <header class="cab"><h1>Grabadora</h1><button class="ico" id="bBus" aria-label="Buscar"></button><button class="ico" id="bAj" aria-label="Opciones"></button></header>
+  <div class="caja">
+    <section class="panel" aria-label="Grabar">
+      <div id="tiempo" role="timer">00:00</div>
+      <svg id="onda" viewBox="0 0 320 64" preserveAspectRatio="none" aria-hidden="true"><path id="ondaP"/></svg>
+      <div id="quieta" class="quieta"><button class="boton dorado" id="bGrabar">Grabar</button><button class="cual" id="bCual"></button></div>
+      <div id="activa" hidden><div class="par"><button class="boton" id="bPausa">Pausa</button><button class="boton dorado" id="bGuardar">Guardar</button></div><button class="cual peligro" id="bDescartar">Descartar</button></div>
+    </section>
+  </div>
+  <div id="cajaBus" hidden><input class="campo" id="busca" type="search" placeholder="Buscar por nombre o fecha" aria-label="Buscar grabaciones" autocomplete="off"></div>
+  <div class="rueda" id="lista"></div>
+</main>
+<main class="pantalla" id="opc" hidden>
+  <header class="cab"><button class="ico" id="bVolver" aria-label="Volver" style="margin-left:-12px"></button><h1>Opciones</h1></header>
+  <div class="rueda" id="opcCaja"></div>
+</main>
+<script src="comun.js"></script><script src="grabadora.js"></script>
+</body>
+</html>

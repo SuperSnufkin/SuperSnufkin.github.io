@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-feature android:name="android.hardware.microphone" android:required="true" />
+    <!-- Comparte el estilo visual solo entre apps firmadas con la misma llave. -->
+    <permission android:name="org.supersnufkin.pachi.ESTILO" android:protectionLevel="signature" />
+    <uses-permission android:name="org.supersnufkin.pachi.ESTILO" />
+    <queries>
+        <package android:name="org.supersnufkin.pachicalc" />
+        <package android:name="org.supersnufkin.pachireloj" />
+        <package android:name="org.supersnufkin.pachiarchivos" />
+        <package android:name="org.supersnufkin.pachigaleria" />
+        <package android:name="org.supersnufkin.pachiteclado" />
+    </queries>
+    <application android:name=".App" android:label="PachiGrabadora" android:icon="@mipmap/ic_terminal" android:allowBackup="false" android:dataExtractionRules="@xml/sin_copia" android:fullBackupContent="false" android:supportsRtl="false" android:theme="@style/Tema" android:hardwareAccelerated="true">
+        <activity android:name=".Principal" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection" />
+        <activity-alias android:name="org.supersnufkin.pachigrabadora.IconoTerminal" android:targetActivity=".Principal" android:enabled="true" android:exported="true" android:icon="@mipmap/ic_terminal" android:label="PachiGrabadora">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/atajos" />
+        </activity-alias>
+        <activity-alias android:name="org.supersnufkin.pachigrabadora.IconoPunto" android:targetActivity=".Principal" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_punto" android:label="PachiGrabadora">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/atajos" />
+        </activity-alias>
+        <provider android:name="org.supersnufkin.pachi.comun.EstiloProvider" android:authorities="org.supersnufkin.pachigrabadora.estilo" android:exported="true" android:permission="org.supersnufkin.pachi.ESTILO" />
+        <activity android:name=".Rapida" android:exported="false" android:theme="@style/Invisible" android:excludeFromRecents="true" android:taskAffinity="" android:launchMode="singleTask" android:showWhenLocked="true" />
+        <service android:name=".Grabador" android:exported="false" android:foregroundServiceType="microphone" />
+        <service android:name=".Reproductor" android:exported="false" android:foregroundServiceType="mediaPlayback" />
+        <service android:name=".Azulejo" android:exported="true" android:label="Grabar audio" android:icon="@drawable/w_micro" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data android:name="android.service.quicksettings.ACTIVE_TILE" android:value="true" />
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
+        </service>
+        <receiver android:name=".Widget" android:exported="false" android:label="Grabar con un toque">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget" />
+        </receiver>
+    </application>
+</manifest>

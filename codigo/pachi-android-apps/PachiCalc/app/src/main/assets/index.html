@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es" style="--propio:#6C3BC9">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; connect-src 'none'">
+<title>PachiCalc</title>
+<link rel="stylesheet" href="comun.css"><link rel="stylesheet" href="calc.css">
+</head>
+<body>
+<main class="pantalla" id="principal">
+  <header class="cab"><h1>Calc</h1><button class="ico" id="bOjo" aria-label="Ocultar cantidades" hidden></button><button class="ico" id="bAj" aria-label="Opciones"></button></header>
+  <nav class="modos" aria-label="Modo"><button data-m="basica">Básica</button><button data-m="cientifica">Científica</button><button data-m="finanzas">Finanzas</button></nav>
+  <section id="calc" class="calc">
+    <div class="visor">
+      <div class="linea"><button id="bAng" aria-label="Unidad de los ángulos">grados</button><button id="b2a" aria-pressed="false">2ª función</button><span></span><button id="bHist">historial</button></div>
+      <input id="expr" class="crudo" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Operación">
+      <output id="res" class="crudo" aria-live="polite">0</output>
+    </div>
+    <div id="teclas" class="teclas crudo"></div>
+  </section>
+  <section id="fin" class="rueda" hidden></section>
+</main>
+<main class="pantalla" id="opc" hidden>
+  <header class="cab"><button class="ico" id="bVolver" aria-label="Volver" style="margin-left:-12px"></button><h1>Opciones</h1></header>
+  <div class="rueda" id="opcCaja"></div>
+</main>
+<script src="comun.js"></script><script src="motor.js"></script><script src="calc.js"></script><script src="finanzas.js"></script><script src="inicio.js"></script>
+</body>
+</html>

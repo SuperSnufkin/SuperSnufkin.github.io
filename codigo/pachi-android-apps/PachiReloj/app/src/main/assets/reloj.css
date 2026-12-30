@@ -1,0 +1,42 @@
+.pest{display:grid;grid-template-columns:auto auto auto auto;justify-content:space-around;border-top:1px solid var(--tenue);padding:4px 2px}
+.pest button{min-height:54px;font-size:14px;font-weight:600;color:var(--sub);padding:0 8px;border-radius:var(--r)}
+.pest [aria-pressed=true]{color:var(--ac);font-weight:700}
+[data-estilo=punto] .pest [aria-pressed=true]{background:#14213D;color:#fff}
+.cara{border:1px solid var(--linea);border-radius:var(--rc);padding:22px 16px 16px;text-align:center}
+[data-estilo=punto] .cara{background:#14213D;color:#fff;border:0;text-align:left;padding:22px 22px 20px}
+.cara svg{display:block;width:100%;height:104px;fill:var(--ac)}
+.cara strong{display:block;font-size:92px;line-height:.95;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.cara p{margin:14px 0 0;font-size:15px;line-height:1.5;color:var(--sub)}
+[data-estilo=punto] .cara p{color:#CBD3E1}
+.al{display:flex;align-items:center;border-bottom:1px var(--trazo) var(--tenue)}
+.al .fila{border:0;min-height:86px;flex:1;min-width:0}
+.al .h{font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-.03em;color:var(--ac)}
+.al.no .h{color:var(--sub)}
+.al>[role=switch]{padding:12px 0 12px 12px}
+.mas-b{margin-top:18px}
+.vacio{padding:28px 8px 10px;text-align:center;line-height:1.5;color:var(--sub)}
+.aviso-p{border:1px solid var(--ac2);border-radius:var(--rc);padding:14px 16px;margin:0 0 14px;font-size:15px;line-height:1.45}
+.aviso-p button{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.sel{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 2px}
+.sel>div{display:grid;justify-items:center}
+.sel>b{font-size:52px}
+.sel button{width:88px;min-height:48px;display:grid;place-items:center;color:var(--app)}
+.sel button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.5}
+.sel input{width:104px;height:80px;border:1px solid var(--linea);border-radius:var(--r);background:none;color:var(--txt);font:inherit;font-size:54px;font-weight:700;text-align:center;letter-spacing:-.04em;padding:0;outline:0}
+.sel input:focus{border-color:var(--app)}
+.tres input{width:88px;font-size:44px}
+.tres button{width:80px}
+.sel small{font-size:13px;color:var(--sub)}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dias button{border:1px solid var(--linea);border-radius:var(--r);font-weight:700;min-height:46px}
+.dias [aria-pressed=true]{background:var(--app);color:var(--sobre);border-color:transparent}
+.cuando{text-align:center;font-size:14px;color:var(--sub);margin:8px 0 0;min-height:20px}
+.gran{text-align:center;padding:34px 0 22px;font-weight:700;font-size:68px;line-height:1;letter-spacing:-.05em;color:var(--ac);font-variant-numeric:tabular-nums}
+.gran small{font-size:.5em;letter-spacing:-.02em}
+.gran.l{font-size:52px}
+.barra{height:10px;border-radius:var(--r);background:var(--tenue);overflow:hidden;margin-bottom:24px}
+.barra i{display:block;height:100%;background:var(--ac2)}
+.vuelta{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px var(--trazo) var(--tenue);font-variant-numeric:tabular-nums}
+.vuelta span{color:var(--sub)}
+.vuelta .mejor{color:var(--ac)}
+@media (orientation:landscape) and (max-height:520px){.pantalla{max-width:none}.cab{min-height:46px;padding-top:4px}.pest button{min-height:44px}}

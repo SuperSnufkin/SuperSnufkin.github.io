@@ -1,0 +1,55 @@
+#tit{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#migas{display:flex;overflow-x:auto;padding:0 18px;min-height:0;font-size:14px;color:var(--sub);scrollbar-width:none;white-space:nowrap}
+#migas button{min-height:40px;padding:0 2px;color:var(--sub);text-transform:none}
+#migas button:last-child{color:var(--txt);font-weight:700}
+#migas i{align-self:center;font-style:normal;padding:0 5px}
+#cajaBus{padding:4px 18px 8px}
+#lista{padding:0 10px 20px}
+.disco{display:block;width:100%;text-align:left;border:1px solid var(--linea);border-radius:var(--rc);padding:16px;margin:4px 0 10px}
+.disco b{font-size:18px}.disco small{display:block;margin:4px 0 12px;font-size:14px;color:var(--sub)}
+.barra{height:8px;border-radius:var(--r);background:var(--tenue);overflow:hidden}
+.barra i{display:block;height:100%;background:var(--app)}
+.atajos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.atajos button{min-height:58px;border:1px solid var(--linea);border-radius:var(--r);font-weight:600;font-size:15px}
+.it{display:flex;align-items:center;gap:12px;width:100%;min-height:74px;padding:8px;text-align:left;border-bottom:1px var(--trazo) var(--tenue)}
+.mi{position:relative;flex:none;width:56px;height:56px;border-radius:calc(var(--r) * .55);overflow:hidden;background:color-mix(in srgb,var(--app) 11%,var(--fondo));display:grid;place-items:center;color:var(--app)}
+.mi svg{width:30px;height:30px;fill:currentColor}
+.mi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mi em{position:absolute;right:3px;bottom:3px;font-style:normal;font-size:11px;font-weight:700;padding:1px 5px;border-radius:4px;background:#070B08;color:#FFB238;text-transform:uppercase}
+.mi .pl{position:absolute;width:24px;height:24px;fill:#fff;filter:drop-shadow(0 0 3px #000)}
+.it .cuerpo{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.it b{font-size:15px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-transform:none}
+.it small{font-size:13px;color:var(--sub)}
+.it .ok{flex:none;width:26px;height:26px;border-radius:calc(var(--r) * .6);border:2px solid var(--linea)}
+.sel .it:not(.si) .ok{display:block}
+.it .ok{display:none}
+.it.si{background:color-mix(in srgb,var(--app) 14%,var(--fondo))}
+.it.si .ok{display:grid;place-items:center;background:var(--app);border-color:var(--app);color:var(--sobre)}
+.it .ok svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3.5}
+.ex{padding:0 14px;border:1px solid var(--linea);border-radius:var(--r);font-size:14px;font-weight:700}
+.cuad{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.cuad .it{flex-direction:column;align-items:stretch;gap:6px;border:0;padding:4px;position:relative;min-height:0}
+.cuad .mi{width:100%;height:auto;aspect-ratio:1}
+.cuad .mi svg:not(.pl){width:44px;height:44px}
+.cuad .it b{font-size:13px;-webkit-line-clamp:1}.cuad .it small{font-size:12px}
+.cuad .it .ok{position:absolute;right:10px;top:10px;background:var(--fondo)}
+.cuad .it.si .ok{background:var(--app)}
+.cuad .ex{display:none}
+#pie{background:var(--barra);padding:6px 6px 8px}
+#pie .n{display:flex;justify-content:space-between;align-items:center;padding:0 10px;font-size:14px;color:var(--sub)}
+#pie .n button{font-weight:700;color:var(--txt)}
+#pie .a{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+#pie .a button{font-size:13.5px;font-weight:700;min-height:50px;color:var(--ac)}
+#pie .a .peligro{color:var(--mal)}
+#faena{display:flex;gap:12px;align-items:center;padding:10px 18px;border-top:1px solid var(--tenue)}
+#faena .cuerpo{flex:1;min-width:0}
+#faena b,#faena small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+#faena small{color:var(--sub);margin:2px 0 6px;font-size:13px}
+#faena button{font-weight:700;padding:0 6px}
+.vacio{padding:40px 20px;text-align:center;line-height:1.5;color:var(--sub)}
+.op{display:block;width:100%;text-align:left;min-height:54px;font-size:17px;font-weight:600;border-bottom:1px var(--trazo) var(--tenue)}
+.dato{padding:9px 0;border-bottom:1px var(--trazo) var(--tenue)}
+.dato small{display:block;font-size:13px;color:var(--sub)}
+.dato span{overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+@media (orientation:landscape) and (max-height:520px){.pantalla{max-width:none}.cab{min-height:46px;padding-top:2px}}
+.it:not(.si) .ok svg{display:none}

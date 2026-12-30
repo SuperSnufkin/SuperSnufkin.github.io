@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="grabar" android:enabled="true" android:icon="@drawable/w_atajo" android:shortcutShortLabel="@string/grabar" android:shortcutLongLabel="@string/grabar">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="org.supersnufkin.pachigrabadora" android:targetClass="org.supersnufkin.pachigrabadora.Rapida" />
+    </shortcut>
+</shortcuts>

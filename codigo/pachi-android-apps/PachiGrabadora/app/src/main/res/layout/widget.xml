@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/todo" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/fondo" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/w_fondo_t" android:importantForAccessibility="no" />
+    <ImageView android:id="@+id/borde" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/w_borde" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical">
+        <ImageView android:id="@+id/dibujo" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/w_micro" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/texto" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Grabar" android:textSize="12sp" android:fontFamily="monospace" android:textColor="#E3EFE7" android:maxLines="1" />
+        <Chronometer android:id="@+id/tiempo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textStyle="bold" android:fontFamily="monospace" android:visibility="gone" />
+    </LinearLayout>
+</FrameLayout>

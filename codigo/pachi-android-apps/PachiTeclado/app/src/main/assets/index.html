@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es" style="--propio:#0B7A5E">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; connect-src 'none'">
+<title>PachiTeclado</title>
+<link rel="stylesheet" href="comun.css">
+<style>
+.paso{display:flex;gap:14px;align-items:center;border:1px solid var(--linea);border-radius:var(--rc);padding:14px 16px;margin-bottom:10px;width:100%;text-align:left}
+.paso>span{flex:none;width:34px;height:34px;border-radius:var(--r);display:grid;place-items:center;font-weight:700;border:1px solid var(--linea)}
+.paso.ya>span{background:var(--app);color:var(--sobre);border-color:transparent}
+.paso.toca{border-color:var(--ac2);border-width:2px}
+.paso b{display:block;font-size:17px}.paso small{font-size:14px;color:var(--sub);line-height:1.4}
+textarea.campo{height:92px;padding:14px 16px;resize:none;line-height:1.4}
+.pal{display:flex;align-items:center;justify-content:space-between;border-bottom:1px var(--trazo) var(--tenue)}
+</style>
+</head>
+<body>
+<main class="pantalla" id="principal">
+  <header class="cab"><h1>Teclado</h1><button class="ico" id="bAj" aria-label="Opciones de estilo"></button></header>
+  <div class="rueda" id="caja"></div>
+</main>
+<main class="pantalla" id="opc" hidden>
+  <header class="cab"><button class="ico" id="bVolver" aria-label="Volver" style="margin-left:-12px"></button><h1>Opciones</h1></header>
+  <div class="rueda" id="opcCaja"></div>
+</main>
+<script src="comun.js"></script><script src="teclado.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Comparte el estilo visual solo entre apps firmadas con la misma llave. -->
+    <permission android:name="org.supersnufkin.pachi.ESTILO" android:protectionLevel="signature" />
+    <uses-permission android:name="org.supersnufkin.pachi.ESTILO" />
+    <queries>
+        <package android:name="org.supersnufkin.pachicalc" />
+        <package android:name="org.supersnufkin.pachigrabadora" />
+        <package android:name="org.supersnufkin.pachireloj" />
+        <package android:name="org.supersnufkin.pachigaleria" />
+        <package android:name="org.supersnufkin.pachiteclado" />
+    </queries>
+    <application android:largeHeap="true" android:name=".App" android:label="PachiArchivos" android:icon="@mipmap/ic_terminal" android:allowBackup="false" android:dataExtractionRules="@xml/sin_copia" android:fullBackupContent="false" android:supportsRtl="false" android:theme="@style/Tema" android:hardwareAccelerated="true">
+        <activity android:name=".Principal" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection" />
+        <activity-alias android:name="org.supersnufkin.pachiarchivos.IconoTerminal" android:targetActivity=".Principal" android:enabled="true" android:exported="true" android:icon="@mipmap/ic_terminal" android:label="PachiArchivos">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="org.supersnufkin.pachiarchivos.IconoPunto" android:targetActivity=".Principal" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_punto" android:label="PachiArchivos">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <provider android:name="org.supersnufkin.pachi.comun.EstiloProvider" android:authorities="org.supersnufkin.pachiarchivos.estilo" android:exported="true" android:permission="org.supersnufkin.pachi.ESTILO" />
+        <activity android:name="org.supersnufkin.pachi.medios.Visor" android:exported="false" android:theme="@style/Tema" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|density|fontScale|keyboard|keyboardHidden" />
+        <service android:name=".Tareas" android:exported="false" android:foregroundServiceType="dataSync" />
+        <provider android:name=".Prestar" android:authorities="org.supersnufkin.pachiarchivos.prestar" android:exported="false" android:grantUriPermissions="true" />
+    </application>
+</manifest>
