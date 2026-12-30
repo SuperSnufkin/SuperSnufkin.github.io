@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PachiRAW — Apps de Snufkin</title>
+  <meta name="description" content="Revelador de fotos RAW para Android: luz, color, blanco y negro, curvas, máscaras y marca de agua. Todo en el teléfono.">
+  <meta name="theme-color" content="#0c0e0b">
+  <link rel="stylesheet" href="../estilo.css">
+</head>
+<body class="app" style="--c: #ff7a6b">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <div class="barra-in">
+      <a class="marca" href="../index.html"><b>snufkin</b>@<i>carpa</i>:~$</a>
+      <ul class="nav"><li><a href="../index.html">inicio</a></li><li><a href="../index.html#entradas">entradas</a></li><li><a href="index.html" aria-current="page">apps</a></li><li><a href="../art-games/index.html">art-games</a></li><li><a href="../entradas/sobreelautor.html">sobre mí</a></li></ul>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltura">
+    <p class="miga"><a href="index.html">~/apps</a> / pachiraw</p>
+
+    <section class="app-hero">
+      <div>
+        <span class="etiqueta">Android · v1.1</span>
+        <h1>PachiRAW</h1>
+        <p class="bajada">Revelador de fotos RAW para Android: luz, color, blanco y negro, curvas, máscaras y marca de agua. Todo en el teléfono.</p>
+        <div class="botones">
+          <a class="boton primario" href="descargas/pachiraw-1.1.apk" download>⬇ Descargar APK · 1.8 MB</a>
+          <a class="boton" href="#instalar">Cómo instalar</a>
+        </div>
+        <p class="ficha"><span>Android <b>10+</b></span><span><b>ARM de 64 bits</b></span><span>sin anuncios · sin cuentas · sin internet</span></p>
+      </div>
+      <div class="vitrina"><img src="capturas/pachiraw-1.jpg" alt="Panel de luz con exposición, contraste, altas luces, sombras, blancos y negros" width="780" height="1688"><img src="capturas/pachiraw-2.jpg" alt="Blanco y negro con filtros de color y claridad por tono" width="780" height="1688"></div>
+    </section>
+
+    <section class="cuerpo seccion">
+      <div>
+        <h2>Funciones</h2>
+        <ul class="funciones">
+<li><b>Luz</b>: exposición de −5 a +5 EV, contraste, altas luces, sombras, blancos y negros. Cada control muestra su valor y se puede escribir. Con botón Auto.</li>
+<li><b>Color</b>: temperatura en kelvin, matiz, cuentagotas, ajustes por tipo de luz, intensidad, saturación y gradación de sombras, medios y luces.</li>
+<li><b>Blanco y negro con un toque</b>: filtros amarillo, naranja, rojo, verde y azul, claridad de cada color y virados.</li>
+<li><b>Curvas</b>: de luminosidad y por canal rojo, verde y azul, con hasta 16 puntos.</li>
+<li><b>Mezcla de color</b>: tono, saturación y luminancia de ocho colores por separado.</li>
+<li><b>Efectos</b>: textura, claridad, neblina, viñeta y grano.</li>
+<li><b>Detalle</b>: nitidez con radio y máscara, y reducción de ruido de luminosidad y de color.</li>
+<li><b>Encuadre</b>: recorte por proporción, giro, espejo, perspectiva y enderezado con línea guía.</li>
+<li><b>Máscaras</b>: hasta ocho degradados lineales o radiales, con sus propios ajustes.</li>
+<li><b>Óptica</b>: distorsión, viñeta del lente y halos de color.</li>
+<li><b>Histograma</b>: RGB en vivo. Al tocarlo marca sobre la foto las luces y sombras perdidas.</li>
+<li><b>Marca de agua</b>: texto o sello en PNG, JPG, WEBP o SVG. Incluye tipografías libres y acepta las tuyas en OTF o TTF.</li>
+<li><b>Preajustes y lotes</b>: 13 preajustes, los que guardes, copiar y pegar ajustes entre fotos y exportar varias a la vez.</li>
+<li><b>Exportar</b>: JPG, PNG o TIFF de 16 bits, a tamaño completo o reducido.</li>
+        </ul>
+        <div id="capturas" style="margin-top:2.5rem"><h2>Capturas</h2>
+        <div class="galeria"><a href="capturas/pachiraw-1.jpg"><img src="capturas/pachiraw-1.jpg" alt="Panel de luz con exposición, contraste, altas luces, sombras, blancos y negros" width="780" height="1688" loading="lazy"></a><a href="capturas/pachiraw-2.jpg"><img src="capturas/pachiraw-2.jpg" alt="Blanco y negro con filtros de color y claridad por tono" width="780" height="1688" loading="lazy"></a><a href="capturas/pachiraw-3.jpg"><img src="capturas/pachiraw-3.jpg" alt="Curva de tonos con histograma de fondo y canales rojo, verde y azul" width="780" height="1688" loading="lazy"></a><a href="capturas/pachiraw-4.jpg"><img src="capturas/pachiraw-4.jpg" alt="Mezcla de color: tono, saturación y luminancia de los verdes" width="780" height="1688" loading="lazy"></a><a href="capturas/pachiraw-5.jpg"><img src="capturas/pachiraw-5.jpg" alt="Encuadre con recorte 3:2, enderezado y perspectiva" width="780" height="1688" loading="lazy"></a><a href="capturas/pachiraw-6.jpg"><img src="capturas/pachiraw-6.jpg" alt="Marca de agua con texto y tipografías" width="780" height="1688" loading="lazy"></a></div>
+        <p class="galeria-nota">desliza → · toca una captura para verla completa · foto de ejemplo: NASA</p></div>
+
+        <h2>Detalles técnicos</h2>
+        <ul class="funciones">
+<li><b>Motor</b>: C++ nativo para ARM64, multihilo. Procesa en la CPU, sin depender de la tarjeta gráfica.</li>
+<li><b>Lectura</b>: LibRaw (rama 0.23). Abre DNG, NEF, CR2, CR3, ARW, RAF, ORF, RW2, PEF, X3F y más. También JPG, PNG, WEBP y HEIC.</li>
+<li><b>Interpolación</b>: RCD para sensores Bayer; la de LibRaw para X-Trans.</li>
+<li><b>Flujo</b>: lineal en Rec.2020 y referido a la escena; la compresión de tonos se hace al final, con una sigmoide.</li>
+<li><b>DNG</b>: aplica las matrices de color y las correcciones de viñeta y distorsión que trae el archivo.</li>
+<li><b>Luces quemadas</b>: reconstruye el canal recortado a partir de los otros dos.</li>
+<li><b>Ruido</b>: ondículas à trous sobre datos con el ruido estabilizado.</li>
+<li><b>Salida</b>: sRGB, 8 bits en JPG y PNG, 16 bits en TIFF. El JPG conserva los datos de cámara, lente y exposición.</li>
+<li><b>Edición no destructiva</b>: los ajustes se guardan aparte; el archivo original no se modifica.</li>
+<li><b>Interfaz</b>: Kotlin y WebView, en vertical y horizontal.</li>
+        </ul>
+
+        <h2 id="instalar">Cómo instalar</h2>
+        <ol class="pasos">
+<li>Descarga <code>pachiraw-1.1.apk</code> en el teléfono.</li>
+<li>Ábrelo. Android te pedirá permitir «instalar apps de origen desconocido»; acéptalo solo para esta instalación.</li>
+<li>Abre PachiRAW y elige <b>Abrir fotos</b> o <b>Abrir carpeta</b>.</li>
+        </ol>
+        <p>Las fotos exportadas quedan en <code>Imágenes/PachiRAW</code>.</p>
+        <p class="aviso"><strong>// límites de esta versión:</strong> pueden no abrir los DNG comprimidos con JPEG XL ni los GPR de GoPro. No hay pincel, borrado de manchas ni perfiles automáticos por modelo de lente.</p>
+        <p class="aviso"><strong>// tipografía Mont:</strong> la opción aparece en la marca de agua, pero la fuente es comercial y no viene incluida. Se activa al subir tu archivo; mientras tanto se usa Montserrat.</p>
+        <p class="aviso"><strong>// privacidad:</strong> la app no pide permiso de internet. Las fotos se procesan en el teléfono.</p>
+      </div>
+
+      <aside class="descarga" aria-label="Descarga">
+        <h2>Descargar</h2>
+        <a class="boton primario" href="descargas/pachiraw-1.1.apk" download>⬇ pachiraw-1.1.apk</a>
+        <a class="boton" href="descargas/pachiraw-1.1-codigo.zip" download>⬇ código fuente · ZIP · 1.1 MB</a>
+        <dl>
+          <dt>tamaño</dt><dd>1.8 MB</dd>
+          <dt>requiere</dt><dd>Android 10 o superior, ARM de 64 bits</dd>
+          <dt>permisos</dt><dd>ninguno; tú eliges las fotos o la carpeta</dd>
+          <dt>licencia</dt><dd>GPL v3</dd>
+          <dt>usa</dt><dd>LibRaw, zlib, libjpeg-turbo y tipografías con licencia OFL</dd>
+        </dl>
+        <p class="hash"><b>SHA-256 · APK</b>ac2918b02f7078358afbf021437299d3ba121fcbaed0a9c72af64b4f0a4a5121</p>
+        <p class="hash"><b>SHA-256 · Código</b>fd30b7b32550c6c795e03fddb6edf8d0fc0a06857b9b70de5052829e273f5f20</p>
+      </aside>
+    </section>
+
+    <section class="seccion">
+      <div class="seccion-cab"><h2>Otras apps</h2><a href="index.html">ver todas →</a></div>
+      <nav class="otras" aria-label="Otras apps"><a href="pachimonitor.html">Pachi Monitor</a><a href="pachisecurestreet.html">PachiSecureStreet</a><a href="pachilauncher.html">PachiLauncher</a><a href="libretalk.html">LibreTalk</a><a href="ensayo.html">Ensayo</a><a href="escritorio-libre.html">Escritorio Libre</a><a href="lomometro.html">Lomómetro</a><a href="pachideskcloud.html">PachiDeskCloud</a><a href="libreduino.html">LibreDuino</a><a href="stickerpuente.html">StickerPuente</a><a href="pachiprocam.html">PachiPROCam</a><a href="silueteado.html">Silueteado</a><a href="voz-guia.html">Voz Guía</a><a href="rollo.html">Rollo</a><a href="studiovlogger.html">StudioVlogger</a><a href="streetbw.html">StreetBW</a><a href="servidor-casero.html">Servidor Casero</a><a href="pachis-music-player.html">Pachis Music Player</a><a href="pachimicroos.html">PachiMicroOS</a></nav>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="envoltura">
+      <p>© 2025–2026 Israel G. Bistrain y Pachi</p>
+      <p>Sin cookies, sin rastreadores, sin JavaScript. <b>Solo HTML y CSS.</b></p>
+    </div>
+  </footer>
+</body>
+</html>
