@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <!-- Comparte el estilo visual solo entre apps firmadas con la misma llave. -->
+    <permission android:name="org.supersnufkin.pachi.ESTILO" android:protectionLevel="signature" />
+    <uses-permission android:name="org.supersnufkin.pachi.ESTILO" />
+    <queries>
+        <package android:name="org.supersnufkin.pachicalc" />
+        <package android:name="org.supersnufkin.pachigrabadora" />
+        <package android:name="org.supersnufkin.pachireloj" />
+        <package android:name="org.supersnufkin.pachiarchivos" />
+        <package android:name="org.supersnufkin.pachigaleria" />
+        <package android:name="org.supersnufkin.pachiteclado" />
+        <package android:name="org.supersnufkin.pachinotas" />
+    </queries>
+    <application android:name=".App" android:label="PachiMusicPlayer" android:icon="@mipmap/ic_terminal" android:allowBackup="false" android:dataExtractionRules="@xml/sin_copia" android:fullBackupContent="false" android:supportsRtl="false" android:theme="@style/Tema" android:hardwareAccelerated="true">
+        <activity android:name=".Principal" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection" />
+        <activity-alias android:name="org.supersnufkin.pachimusicplayer.IconoTerminal" android:targetActivity=".Principal" android:enabled="true" android:exported="true" android:icon="@mipmap/ic_terminal" android:label="PachiMusicPlayer">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="org.supersnufkin.pachimusicplayer.IconoPunto" android:targetActivity=".Principal" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_punto" android:label="PachiMusicPlayer">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <provider android:name="org.supersnufkin.pachi.comun.EstiloProvider" android:authorities="org.supersnufkin.pachimusicplayer.estilo" android:exported="true" android:permission="org.supersnufkin.pachi.ESTILO" />
+        <service android:name=".Musica" android:exported="false" android:foregroundServiceType="mediaPlayback" />
+        <receiver android:name=".Boton" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

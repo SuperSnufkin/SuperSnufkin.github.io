@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es" style="--propio:#4D7C0F">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; img-src 'self' data: https://pachi.local; connect-src 'none'">
+<title>PachiMusicPlayer</title>
+<link rel="stylesheet" href="comun.css"><link rel="stylesheet" href="musica.css">
+</head>
+<body>
+<main class="pantalla" id="principal">
+  <header class="cab"><button class="ico" id="bAtras" aria-label="Volver" style="margin-left:-12px" hidden></button><h1 id="tit">Canciones</h1><button class="ico" id="bBus" aria-label="Buscar"></button><button class="ico" id="bAj" aria-label="Opciones"></button></header>
+  <div id="cajaBus" hidden><input class="campo" id="bus" type="text" placeholder="Canción, artista, álbum o carpeta" autocomplete="off" aria-label="Buscar en tu música"></div>
+  <div id="filtros" hidden></div>
+  <div id="lista"></div>
+  <div id="mini" hidden><i id="mP"></i><button id="mA" aria-label="Abrir lo que suena"><span class="por"></span><span class="cuerpo crudo"><b></b><small></small></span></button><button class="ico" id="mT" aria-label="Tocar"></button><button class="ico" id="mS" aria-label="Siguiente"></button></div>
+  <nav class="pest" aria-label="Secciones"><button data-t="canciones">Canciones</button><button data-t="albumes">Álbumes</button><button data-t="artistas">Artistas</button><button data-t="carpetas">Carpetas</button><button data-t="listas">Listas</button></nav>
+</main>
+<main class="pantalla" id="son" hidden>
+  <header class="cab"><button class="ico" id="sB" aria-label="Cerrar" style="margin-left:-12px"></button><span id="sD"></span><button class="ico" id="sF" aria-label="Favorita"></button><button class="ico" id="sM" aria-label="Más opciones"></button></header>
+  <div id="sC"></div>
+  <div class="dat crudo"><h2 id="sT"></h2><p id="sA"></p></div>
+  <div class="tpo"><input type="range" id="sR" min="0" max="1000" value="0" aria-label="Avance"><div><span id="sP">0:00</span><span id="sU">0:00</span></div></div>
+  <div class="man"><button class="ico" id="kZ" aria-label="Aleatorio"></button><button class="ico" id="kA" aria-label="Anterior"></button><button id="kT" aria-label="Tocar"></button><button class="ico" id="kS" aria-label="Siguiente"></button><button class="ico" id="kR" aria-label="Repetir"></button></div>
+  <nav class="barraS"><button data-v="letra"></button><button data-v="cola"></button><button data-v="eq"></button><button data-v="dormir"></button></nav>
+</main>
+<main class="pantalla" id="opc" hidden>
+  <header class="cab"><button class="ico" id="bVolver" aria-label="Volver" style="margin-left:-12px"></button><h1>Opciones</h1></header>
+  <div class="rueda" id="opcCaja"></div>
+</main>
+<script src="comun.js"></script><script src="musica.js"></script>
+</body>
+</html>
