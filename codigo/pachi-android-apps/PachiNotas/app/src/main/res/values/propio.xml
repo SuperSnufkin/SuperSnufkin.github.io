@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a_nota">Nota nueva</string>
+    <string name="a_voz">Nota de voz</string>
+    <string name="a_lista">Lista nueva</string>
+    <string name="a_diario">Escribir en el diario</string>
+</resources>

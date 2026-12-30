@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.fingerprint" android:required="false" />
+    <!-- Comparte el estilo visual solo entre apps firmadas con la misma llave. -->
+    <permission android:name="org.supersnufkin.pachi.ESTILO" android:protectionLevel="signature" />
+    <uses-permission android:name="org.supersnufkin.pachi.ESTILO" />
+    <queries>
+        <package android:name="org.supersnufkin.pachicalc" />
+        <package android:name="org.supersnufkin.pachigrabadora" />
+        <package android:name="org.supersnufkin.pachireloj" />
+        <package android:name="org.supersnufkin.pachiarchivos" />
+        <package android:name="org.supersnufkin.pachigaleria" />
+        <package android:name="org.supersnufkin.pachiteclado" />
+    </queries>
+    <application android:name=".App" android:label="PachiNotas" android:icon="@mipmap/ic_terminal" android:allowBackup="false" android:dataExtractionRules="@xml/sin_copia" android:fullBackupContent="false" android:supportsRtl="false" android:theme="@style/Tema" android:hardwareAccelerated="true">
+        <activity android:name=".Principal" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection">
+            <intent-filter android:label="Guardar en PachiNotas">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter android:label="Guardar en PachiNotas">
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter android:label="Guardar en PachiNotas">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="audio/*" />
+            </intent-filter>
+        </activity>
+        <activity-alias android:name="org.supersnufkin.pachinotas.IconoTerminal" android:targetActivity=".Principal" android:enabled="true" android:exported="true" android:icon="@mipmap/ic_terminal" android:label="PachiNotas">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/atajos" />
+        </activity-alias>
+        <activity-alias android:name="org.supersnufkin.pachinotas.IconoPunto" android:targetActivity=".Principal" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_punto" android:label="PachiNotas">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/atajos" />
+        </activity-alias>
+        <provider android:name="org.supersnufkin.pachi.comun.EstiloProvider" android:authorities="org.supersnufkin.pachinotas.estilo" android:exported="true" android:permission="org.supersnufkin.pachi.ESTILO" />
+        <activity android:name=".Rapida" android:exported="false" android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:taskAffinity="" />
+        <receiver android:name=".Receptor" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".Widget" android:exported="false" android:label="Nota rápida">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget" />
+        </receiver>
+    </application>
+</manifest>

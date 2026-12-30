@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/todo" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/fondo" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/w_fondo_t" android:importantForAccessibility="no" />
+    <ImageView android:id="@+id/borde" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/w_borde" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:baselineAligned="false">
+        <LinearLayout android:id="@+id/bNota" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:contentDescription="Nota nueva">
+            <ImageView android:id="@+id/iNota" android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/w_nota" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/tNota" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nota" android:textSize="12sp" android:fontFamily="monospace" android:textColor="#E3EFE7" android:maxLines="1" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/bVoz" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:contentDescription="Nota de voz">
+            <ImageView android:id="@+id/iVoz" android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/w_voz" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/tVoz" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Voz" android:textSize="12sp" android:fontFamily="monospace" android:textColor="#E3EFE7" android:maxLines="1" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/bLista" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:contentDescription="Lista nueva">
+            <ImageView android:id="@+id/iLista" android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/w_lista" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/tLista" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Lista" android:textSize="12sp" android:fontFamily="monospace" android:textColor="#E3EFE7" android:maxLines="1" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

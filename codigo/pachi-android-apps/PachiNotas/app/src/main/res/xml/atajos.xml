@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="nota" android:enabled="true" android:icon="@drawable/a_nota" android:shortcutShortLabel="@string/a_nota" android:shortcutLongLabel="@string/a_nota">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="org.supersnufkin.pachinotas" android:targetClass="org.supersnufkin.pachinotas.Rapida"><extra android:name="q" android:value="nota" /></intent>
+    </shortcut>
+    <shortcut android:shortcutId="voz" android:enabled="true" android:icon="@drawable/a_voz" android:shortcutShortLabel="@string/a_voz" android:shortcutLongLabel="@string/a_voz">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="org.supersnufkin.pachinotas" android:targetClass="org.supersnufkin.pachinotas.Rapida"><extra android:name="q" android:value="voz" /></intent>
+    </shortcut>
+    <shortcut android:shortcutId="lista" android:enabled="true" android:icon="@drawable/a_lista" android:shortcutShortLabel="@string/a_lista" android:shortcutLongLabel="@string/a_lista">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="org.supersnufkin.pachinotas" android:targetClass="org.supersnufkin.pachinotas.Rapida"><extra android:name="q" android:value="lista" /></intent>
+    </shortcut>
+    <shortcut android:shortcutId="diario" android:enabled="true" android:icon="@drawable/a_diario" android:shortcutShortLabel="@string/a_diario" android:shortcutLongLabel="@string/a_diario">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="org.supersnufkin.pachinotas" android:targetClass="org.supersnufkin.pachinotas.Rapida"><extra android:name="q" android:value="diario" /></intent>
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es" style="--propio:#0E7490">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; img-src 'self' data: https://pachi.local; connect-src 'none'">
+<title>PachiNotas</title>
+<link rel="stylesheet" href="comun.css"><link rel="stylesheet" href="notas.css">
+</head>
+<body>
+<main class="pantalla" id="principal">
+  <header class="cab"><h1 id="tit">Notas</h1><button class="ico" id="bBus" aria-label="Buscar"></button><button class="ico" id="bAj" aria-label="Opciones"></button></header>
+  <div id="cajaBus" hidden><input class="campo" id="bus" type="text" placeholder="Buscar" autocomplete="off" aria-label="Buscar en las notas"></div>
+  <div id="filtros" hidden></div>
+  <div id="lista"></div>
+  <div id="crear" hidden><button class="boton lleno" id="bNueva">Escribir nota</button><button class="ico cua" id="bVoz" aria-label="Nota de voz"></button></div>
+  <nav class="pest" aria-label="Secciones"><button data-t="notas">Notas</button><button data-t="candado">Candado</button><button data-t="diario">Diario</button></nav>
+</main>
+<main class="pantalla" id="nota" hidden>
+  <header class="cab"><button class="ico" id="nAtras" aria-label="Guardar y volver" style="margin-left:-12px"></button><span id="nDonde"></span><button class="ico" id="nFijar" aria-label="Fijar"></button><button class="ico" id="nCand" aria-label="Mover al candado"></button><button class="ico" id="nMas" aria-label="Más opciones"></button></header>
+  <div class="rueda" id="hojaNota">
+    <textarea id="nT" class="crudo" rows="1" placeholder="Título" maxlength="200" aria-label="Título"></textarea>
+    <textarea id="nX" class="crudo" rows="3" placeholder="Escribe aquí…" aria-label="Nota"></textarea>
+    <div id="nL"></div><div id="nA"></div><div id="nE"></div><p class="nota" id="nF"></p>
+  </div>
+  <div id="graba" hidden><button class="ico" id="gNo" aria-label="Descartar grabación"></button><span class="punto"></span><b id="gT">0:00</b><canvas id="gO" width="300" height="60"></canvas><button class="boton lleno" id="gSi">Listo</button></div>
+  <nav class="barraN" aria-label="Agregar a la nota"><button data-g="voz"></button><button data-g="img"></button><button data-g="url"></button><button data-g="lista"></button><button data-g="etq"></button></nav>
+</main>
+<main class="pantalla" id="opc" hidden>
+  <header class="cab"><button class="ico" id="bVolver" aria-label="Volver" style="margin-left:-12px"></button><h1 id="opcT">Opciones</h1></header>
+  <div class="rueda" id="opcCaja"></div>
+</main>
+<script src="comun.js"></script><script src="notas.js"></script>
+</body>
+</html>
