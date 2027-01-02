@@ -1,0 +1,20 @@
+"""Palabra del día. Definiciones propias, breves."""
+PALABRAS = [
+    ("Petricor", "Olor de la lluvia al caer sobre suelo seco."), ("Resol", "Luz y calor que el sol refleja desde el suelo o una pared."), ("Arrebol", "Color rojo de las nubes cuando las toca el sol."),
+    ("Apapachar", "Abrazar con cariño. Del náhuatl, «ablandar con los dedos»."), ("Serendipia", "Hallazgo afortunado que no se buscaba."), ("Tianguis", "Mercado que se pone en la calle ciertos días."),
+    ("Bruma", "Niebla ligera, sobre todo la que se forma en el mar."), ("Inefable", "Que no se puede explicar con palabras."), ("Lontananza", "Lejanía; lo que apenas se distingue a la distancia."),
+    ("Sereno", "Humedad que cae de noche. También, tranquilo."), ("Cenzontle", "Pájaro que imita el canto de otros. En náhuatl, «cuatrocientas voces»."), ("Duermevela", "Sueño ligero, entre dormir y estar despierto."),
+    ("Aguacero", "Lluvia repentina, fuerte y corta."), ("Querencia", "Lugar al que uno siempre quiere volver."), ("Melifluo", "Dulce y suave, sobre todo al hablar."), ("Ojalá", "Deseo de que algo ocurra. Viene del árabe."),
+    ("Chubasco", "Chaparrón con mucho viento."), ("Efímero", "Que dura muy poco."), ("Vereda", "Camino angosto hecho por el paso de la gente o los animales."), ("Alféizar", "Repisa al pie de una ventana."),
+    ("Milpa", "Terreno donde crecen juntos maíz, frijol y calabaza."), ("Crepúsculo", "Claridad de antes del amanecer y de después del ocaso."), ("Susurro", "Ruido suave de quien habla bajo, o del viento en las hojas."),
+    ("Nefelibata", "Persona soñadora que anda por las nubes."), ("Escarcha", "Rocío congelado."), ("Ventisca", "Tormenta de viento y nieve."), ("Achicopalar", "Desanimar o entristecer, en México."),
+    ("Barrunto", "Señal de que algo va a pasar."), ("Alborada", "Momento del amanecer, y la música con que se recibe."), ("Remanso", "Parte quieta de un río."), ("Nostalgia", "Tristeza suave por lo que ya pasó o quedó lejos."),
+    ("Trasnochar", "Pasar la noche, o buena parte, sin dormir."), ("Fulgor", "Brillo fuerte y propio."), ("Itacate", "Comida que se lleva para el camino."), ("Solsticio", "Día en que el sol alcanza su punto más alto o más bajo del año."),
+    ("Cobija", "Manta para abrigarse."), ("Canícula", "Los días más calurosos del año."), ("Desvelo", "Falta de sueño, o cuidado grande por algo."), ("Lucero", "Estrella brillante, casi siempre Venus."),
+    ("Garúa", "Llovizna muy fina."), ("Papalote", "Cometa. Del náhuatl papálotl, «mariposa»."), ("Umbral", "Entrada de una casa y comienzo de cualquier cosa."), ("Rumor", "Ruido confuso de voces o de agua."),
+    ("Alacena", "Mueble donde se guardan platos y comida."), ("Vaivén", "Movimiento que va y vuelve."), ("Cielorraso", "Techo plano por dentro de una casa."), ("Marisma", "Terreno bajo que inunda el mar."),
+    ("Brizna", "Filamento delgado de hierba; un poco de algo."), ("Cachivache", "Objeto viejo o de poco valor que uno guarda."), ("Alebrije", "Animal fantástico de papel o madera, pintado de colores."),
+    ("Hontanar", "Lugar donde nacen manantiales."), ("Sobremesa", "Rato de charla después de comer."), ("Tornasol", "Cambio de color de una superficie según la luz."), ("Ensimismado", "Metido en sus propios pensamientos."),
+    ("Silabario", "Libro para aprender a leer por sílabas."), ("Oquedad", "Hueco dentro de un cuerpo sólido."), ("Madrugada", "Horas entre la medianoche y el amanecer."), ("Trino", "Canto de un pájaro."),
+    ("Mecate", "Cuerda de fibra. Del náhuatl mecatl."), ("Plenilunio", "Luna llena."),
+]

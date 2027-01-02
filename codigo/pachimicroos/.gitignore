@@ -1,0 +1,8 @@
+.venv/
+.venv-linux/
+build/
+dist/
+__pycache__/
+tools/cap*/
+build_log.txt
+build_log_linux.txt

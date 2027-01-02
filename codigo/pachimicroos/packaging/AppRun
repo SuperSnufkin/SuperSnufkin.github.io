@@ -1,0 +1,27 @@
+#!/bin/sh
+# Arranque de PachiMicroOS. Guarda el entorno de la persona para los programas que abra (core/system.py lo devuelve).
+H=$(dirname "$(readlink -f "$0")")
+for v in LD_PRELOAD LD_LIBRARY_PATH QT_PLUGIN_PATH QML2_IMPORT_PATH PYTHONHOME PYTHONPATH PYTHONDONTWRITEBYTECODE PYTHONNOUSERSITE QTWEBENGINE_CHROMIUM_FLAGS QTWEBENGINE_DISABLE_SANDBOX QT_XCB_GL_INTEGRATION QT_QUICK_BACKEND QT_SCALE_FACTOR XKB_CONFIG_ROOT QT_QPA_PLATFORM; do
+  eval "if [ -n \"\${$v+x}\" ]; then export PACHI_ORIG_$v=\"\$$v\"; fi"
+done
+unset TARGET_APPIMAGE QT_PLUGIN_PATH QML2_IMPORT_PATH QML_IMPORT_PATH QT_QPA_PLATFORM_PLUGIN_PATH QT_STYLE_OVERRIDE PYTHONPATH PYTHONSTARTUP LD_PRELOAD
+L="$H/usr/lib"; P="$L/libpachi-gbm.so"
+# Bibliotecas que es mejor tomar del sistema (van con sus controladores). Solo si faltan se usan las de respaldo.
+C=$(PATH="/sbin:/usr/sbin:$PATH" ldconfig -p 2>/dev/null)
+for d in "$H"/usr/respaldo/*/; do
+  n=$(basename "$d")
+  case "$C" in
+    *"$n "*) ;;
+    *) s=; for r in /usr/lib/x86_64-linux-gnu /lib/x86_64-linux-gnu /usr/lib64 /lib64 /usr/lib; do [ -e "$r/$n" ] && s=1; done
+       [ -n "$s" ] || L="$L:${d%/}" ;;
+  esac
+done
+# Con una Mesa anterior a la 21.1 falta una función que pide el navegador
+g=; for r in /usr/lib/x86_64-linux-gnu /lib/x86_64-linux-gnu /usr/lib64 /lib64 /usr/lib; do [ -e "$r/libgbm.so.1" ] && { g="$r/libgbm.so.1"; break; }; done
+grep -q gbm_bo_get_fd_for_plane "${g:-/dev/null}" || export LD_PRELOAD="$P"
+export LD_LIBRARY_PATH="$L${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export PACHI_APPDIR="$H" PYTHONHOME="$H/usr/python" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+[ -d /usr/share/X11/xkb ] || { [ -d "$H/usr/share/X11/xkb" ] && export XKB_CONFIG_ROOT="$H/usr/share/X11/xkb"; }
+# El navegador aísla sus páginas con espacios de usuario. Donde la distro los prohíbe no arrancaría.
+if [ "$(id -u)" = 0 ] || ! unshare -Ur true 2>/dev/null; then export QTWEBENGINE_DISABLE_SANDBOX=1; fi
+exec "$H/usr/python/bin/python3.12" "$H/usr/share/pachimicroos/main.py" "$@"

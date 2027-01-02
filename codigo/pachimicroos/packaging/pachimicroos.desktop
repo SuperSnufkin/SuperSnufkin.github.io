@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=PachiMicroOS
+GenericName=Suite de apps libres
+Comment=28 apps libres en una sola ventana
+Exec=PachiMicroOS %F
+Icon=pachimicroos
+Terminal=false
+Categories=Utility;Office;AudioVideo;
+StartupWMClass=pachimicroos

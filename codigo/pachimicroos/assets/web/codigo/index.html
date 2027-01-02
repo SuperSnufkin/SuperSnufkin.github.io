@@ -1,0 +1,43 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>PachiCode</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header>
+ <h1><i>~/</i>pachicode</h1>
+ <button class="b ib" id="bNuevo" title="Nuevo archivo (Ctrl+N)"></button>
+ <button class="b ib" id="bAbre" title="Abrir archivos (Ctrl+O)"></button>
+ <button class="b ib" id="bGuarda" title="Guardar (Ctrl+S)"></button>
+ <span class="raya"></span>
+ <button class="b ib" id="bDes" title="Deshacer (Ctrl+Z)"></button>
+ <button class="b ib" id="bReh" title="Rehacer (Ctrl+Y)"></button>
+ <button class="b ib" id="bBusca" title="Buscar en el archivo (Ctrl+F)"></button>
+ <button class="b ib" id="bFormato" title="Dar formato (Alt+Shift+F)"></button>
+ <span class="sp"></span>
+ <button class="b" id="bCompila" title="Compilar o revisar (F8)"></button>
+ <button class="b pri" id="bCorre" title="Ejecutar (F5)"></button>
+ <button class="b ib" id="bMas" title="Opciones"></button>
+</header>
+<main>
+ <aside id="lado">
+  <div class="seg" id="sLado"></div>
+  <input id="filtro" type="search" placeholder="Filtrar" spellcheck="false" aria-label="Filtrar">
+  <div id="arbol" role="tree" tabindex="0"></div>
+ </aside>
+ <div class="tira v" id="tLado"></div>
+ <section id="centro">
+  <nav id="pes" role="tablist"></nav>
+  <div id="aviso" hidden></div>
+  <div id="hueco"><div id="ed"></div><div id="inicio" hidden></div></div>
+  <div class="tira h" id="tPanel" hidden></div>
+  <div id="panel" hidden>
+   <div class="fila" id="cPanel"></div>
+   <div id="cuerpo"></div>
+   <div id="ter" hidden></div>
+  </div>
+ </section>
+</main>
+<footer id="pie"></footer>
+<div id="velo" hidden></div>
+<script>self.MonacoEnvironment={getWorkerUrl:()=>'vs/base/worker/workerMain.js'}</script>
+<script src="emmet.js"></script><script src="vs/loader.js"></script>
+<script src="recortes.js"></script><script src="lengua.js"></script><script src="codigo.js"></script>
+</body></html>

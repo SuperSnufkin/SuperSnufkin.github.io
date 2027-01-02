@@ -1,0 +1,29 @@
+# PachiMicroOS 4.0. El AppImage ya lo trae todo; esto es solo para ejecutar desde el código.
+# Qt se queda en 6.9: las versiones siguientes ya no arrancan en distros con glibc < 2.34.
+PySide6==6.9.3
+requests
+feedparser
+beautifulsoup4
+lxml
+PyMuPDF
+Pillow
+numpy
+mutagen
+sounddevice
+soundfile
+cryptography
+send2trash
+pyte
+ptyprocess
+segno
+sentencepiece
+chess
+spylls
+pygments
+tesserocr
+av
+sherpa-onnx
+sherpa-onnx-core
+jedi
+psutil
+certifi

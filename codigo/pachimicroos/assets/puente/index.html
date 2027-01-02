@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Puente Pachi</title>
+<link rel="icon" href="icono.png"><style>
+@font-face{font-family:JetBrains;src:url(letra.woff2) format("woff2");font-weight:100 800}
+:root{--bg:#020604;--pan:#07120c;--up:#10241a;--up2:#1b3d2b;--hair:#163123;--line:#2c7a4b;--ac:#3dff7c;--on:#03170a;--ink:#dcefe3;--dim:#86b698;--warm:#ffb238;--danger:#ff6b61}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 JetBrains,ui-monospace,monospace}
+button,input,textarea{font:inherit;color:inherit}
+main{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:26px;letter-spacing:-.03em;line-height:1.15}h1::before{content:"~/";color:var(--ac)}
+h2{margin:10px 0 0;font-size:14px;color:var(--dim);font-weight:700}
+p{margin:0}small,.dim{color:var(--dim);font-size:14px}
+.cab{display:flex;align-items:center;gap:10px}.cab>div{flex:1;min-width:0}
+.pto{width:10px;height:10px;border-radius:50%;background:var(--dim);display:inline-block;margin-right:8px}.pto.si{background:var(--ac)}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 16px;border:0;border-radius:10px;background:var(--up);font-weight:700;cursor:pointer;text-align:center;text-decoration:none;color:var(--ink);width:100%}
+.b:active{background:var(--up2)}.b.p{background:var(--ac);color:var(--on)}.b:disabled{opacity:.5}
+.b svg,.i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i{width:46px;height:46px;border:0;background:none;border-radius:10px;display:grid;place-items:center;cursor:pointer;flex:none;color:var(--ac)}.i:active{background:var(--up)}.i.g{color:var(--dim)}
+.caja{background:var(--pan);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.par .b{flex-direction:column;min-height:96px}
+.f{display:flex;align-items:center;gap:6px;min-height:62px;border-bottom:1px dashed var(--hair);padding:6px 0}.f>div{flex:1;min-width:0}
+.f b{display:block;font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+input,textarea{width:100%;background:var(--up);border:1px solid transparent;border-radius:10px;padding:13px 14px;outline:0}input:focus,textarea:focus{border-color:var(--ac)}
+textarea{min-height:120px;resize:vertical}
+.bar{height:6px;border-radius:3px;background:var(--up2);overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;width:0;background:var(--ac)}
+.mal{color:var(--danger)}.av{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:528px;margin:auto;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:10px;font-weight:600}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}[hidden]{display:none!important}
+.sobre{outline:2px dashed var(--ac);outline-offset:-8px}
+</style></head><body><main id="m"></main><div class="av" id="av" role="status" hidden></div>
+<input type="file" id="fi" multiple hidden>
+<script>
+'use strict';
+if(!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(...n){this.textContent='';this.append(...n)}; // WebView de Android viejos
+const $=s=>document.querySelector(s),app=window.Pachi||null,ICO={sube:'M12 16V4M7 9l5-5 5 5M4 20h16',baja:'M12 4v12M7 11l5 5 5-5M4 20h16',texto:'M4 6h16M4 12h16M4 18h10',copiar:'M9 9h11v11H9zM5 15H4V4h11v1',x:'M6 6l12 12M18 6L6 18',ok:'M5 12l5 5 9-11',ver:'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',tel:'M7 2h10v20H7zM11 18h2'};
+const h=(t,a={},...c)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a))k==='on'?e.addEventListener('click',v):k==='c'?e.className=v:v===true?e.setAttribute(k,''):v!==false&&v!=null&&e.setAttribute(k,v);e.append(...c.flat().filter(x=>x!=null&&x!==false));return e};
+const ico=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',ICO[n]);s.append(p);return s};
+const tam=n=>n<1000?n+' B':n<1e6?(n/1e3).toFixed(0)+' kB':n<1e9?(n/1e6).toFixed(1)+' MB':(n/1e9).toFixed(2)+' GB';
+let avT;const avisa=t=>{$('#av').textContent=t;$('#av').hidden=false;clearTimeout(avT);avT=setTimeout(()=>$('#av').hidden=true,3600)};
+// ---- pedir cosas a la computadora: por la app (cifrado) o por el navegador
+const esp={};let num=0;
+window._r=(n,st,t)=>{const f=esp[n];delete esp[n];f&&f(st,t)};
+async function pide(m,r,c){
+  let st,t;
+  if(app)[st,t]=await new Promise(ok=>{const n=++num;esp[n]=(a,b)=>ok([a,b]);app.pide(n,m,r,c?JSON.stringify(c):'')});
+  else try{const x=await fetch(r,{method:m,headers:m==='GET'?{}:{'X-Pachi':'1'},body:c?JSON.stringify(c):undefined});st=x.status;t=await x.text()}catch(e){st=0;t=''}
+  let j={};try{j=JSON.parse(t)}catch(e){}
+  if(st!==200)throw Object.assign(new Error(j.error||'No encuentro la computadora.'),{st});
+  return j}
+// ---- estado
+let E=null,v=-1,vivo=false,vez=0;const suben=new Map,bajan=new Map;
+function tema(t){for(const k in t)if(/^#[0-9a-f]{3,8}$/i.test(t[k]))document.documentElement.style.setProperty('--'+k,t[k]);app&&app.tema(t.bg)}
+async function sigue(){const yo=++vez;
+  while(yo===vez){
+    try{const e=await pide('GET','/p/estado?v='+v);if(yo!==vez)return;E=e;v=e.v;vivo=true;tema(e.tema);principal()}
+    catch(e){if(yo!==vez)return;if(e.st===401){E=null;v=-1;app&&app.olvida();return unir(e.message)}
+      if(vivo||!E){vivo=false;principal()}v=-1;await new Promise(r=>setTimeout(r,2500))}}}
+// ---- pantallas
+const M=(...x)=>$('#m').replaceChildren(...x.flat().filter(Boolean));
+let borrador='',abierto=false;
+function principal(){
+  if(abierto)return pinta();
+  const L=E?E.lista:[];
+  M(h('div',{c:'cab'},h('div',{},h('h1',{},'puente'),h('small',{},h('span',{c:'pto'+(vivo?' si':'')}),vivo?'Conectado con '+E.equipo:'Buscando tu computadora…'))),
+    !vivo&&h('p',{c:'dim'},'Abre PachiMicroOS en la computadora y revisa que los dos usen el mismo wifi.'),
+    h('div',{c:'par'},h('button',{c:'b p',on:elige,disabled:!vivo},ico('sube'),'Enviar archivos'),h('button',{c:'b',on:texto,disabled:!vivo},ico('texto'),'Enviar texto')),
+    h('div',{id:'sub'}),
+    h('h2',{},'De tu computadora'),
+    L.length?h('div',{},L.map(fila)):h('p',{c:'dim'},'Nada por ahora. En la computadora, toca «Al teléfono» o «Enviar archivo» y aparecerá aquí.'),
+    h('button',{c:'b',on:sale,style:'margin-top:22px;background:none;color:var(--dim)'},'Desunir este teléfono'));
+  pinta()}
+function fila(x){
+  if(x.que==='texto'){const url=/^https?:\/\/\S+$/.test(x.texto)&&x.texto;
+    return h('div',{c:'f'},h('div',{},h('b',{},x.texto)),url&&(app?h('button',{c:'i','aria-label':'Abrir el enlace',on:()=>app.enlace(url)},ico('ver')):h('a',{c:'i','aria-label':'Abrir el enlace',href:url,target:'_blank',rel:'noreferrer'},ico('ver'))),h('button',{c:'i','aria-label':'Copiar',on:()=>copia(x.texto)},ico('copiar')),quita(x))}
+  const b=bajan.get(x.id);
+  return h('div',{c:'f'},h('div',{},h('b',{},x.nombre),h('small',{id:'b'+x.id},b?b.t:tam(x.tam)+(x.listo?' · ya lo bajaste':'')),h('div',{c:'bar',id:'B'+x.id,hidden:!(b&&b.f<1)},h('i',{style:b?`width:${b.f*100}%`:''}))),
+    b&&b.f===2?h('button',{c:'i','aria-label':'Abrir '+x.nombre,on:()=>app.abre(x.id)},ico('ver')):app?h('button',{c:'i','aria-label':'Bajar '+x.nombre,on:()=>{if(bajan.has(x.id)&&bajan.get(x.id).f<1)return;app.baja(x.id,x.nombre)}},ico('baja')):h('a',{c:'i','aria-label':'Bajar '+x.nombre,href:'/p/baja/'+x.id,download:x.nombre},ico('baja')),quita(x))}
+const quita=x=>h('button',{c:'i g','aria-label':'Quitar de la lista',on:()=>pide('DELETE','/p/lista/'+x.id).catch(e=>avisa(e.message))},ico('x'));
+function copia(t){const d=()=>avisa('Copiado');if(app)return app.copia(t),d();
+  const a=h('textarea',{style:'position:fixed;opacity:0'});a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();d()}
+// ---- texto
+function texto(){abierto=true;
+  const a=h('textarea',{placeholder:'Escribe o pega algo…','aria-label':'Texto para la computadora'});a.value=borrador;a.oninput=()=>borrador=a.value;
+  M(h('h1',{},'enviar texto'),a,h('button',{c:'b p',on:async e=>{if(!a.value.trim())return a.focus();e.target.disabled=true;try{await pide('POST','/p/texto',{texto:a.value});borrador='';abierto=false;principal();avisa('Enviado a tu computadora')}catch(x){e.target.disabled=false;avisa(x.message)}}},'Enviar'),h('button',{c:'b',on:()=>{abierto=false;principal()}},'Volver'));a.focus()}
+// ---- archivos
+function elige(){app?app.elegir():$('#fi').click()}
+$('#fi').onchange=e=>{manda([...e.target.files]);e.target.value=''};
+let cola=Promise.resolve();
+function manda(fs){for(const f of fs){const k='n'+ ++num;suben.set(k,{n:f.name,a:0,t:f.size});cola=cola.then(()=>new Promise(ok=>{
+  const x=new XMLHttpRequest;x.open('PUT','/p/sube?nombre='+encodeURIComponent(f.name));x.setRequestHeader('X-Pachi','1');
+  x.upload.onprogress=e=>_sube(k,f.name,e.loaded,f.size,'');
+  x.onload=()=>{let m='';try{m=JSON.parse(x.responseText).error||''}catch(e){}_sube(k,f.name,f.size,f.size,x.status===200?'ok':m||'No se pudo enviar');ok()};
+  x.onerror=()=>{_sube(k,f.name,0,f.size,'Se cortó la conexión');ok()};x.send(f)}))}pinta()}
+window._sube=(k,n,a,t,e)=>{suben.set(k,{n,a,t,e});pinta();if(e==='ok')setTimeout(()=>{suben.delete(k);pinta()},6000)};
+window._baja=(i,a,t,e)=>{bajan.set(i,{f:e==='ok'?2:e?1:t?a/t:0,t:e==='ok'?'Guardado en Descargas':e||`${tam(a)} de ${tam(t)}`});
+  const s=document.getElementById('b'+i),b=document.getElementById('B'+i);if(e)return principal();if(s){s.textContent=bajan.get(i).t;b.hidden=false;b.firstChild.style.width=(t?a/t*100:0)+'%'}};
+function pinta(){const s=$('#sub');if(!s)return;
+  s.replaceChildren(...[...suben].map(([k,x])=>h('div',{c:'f'},h('div',{},h('b',{},x.n),h('small',{c:x.e&&x.e!=='ok'?'mal':''},x.e==='ok'?'Ya está en tu computadora':x.e||`${tam(x.a)} de ${tam(x.t)}`),!x.e&&h('div',{c:'bar'},h('i',{style:`width:${x.t?x.a/x.t*100:0}%`}))),x.e&&x.e!=='ok'?h('button',{c:'i g','aria-label':'Quitar',on:()=>{suben.delete(k);pinta()}},ico('x')):x.e?h('span',{c:'i'},ico('ok')):null)))}
+if(!app){addEventListener('dragover',e=>{e.preventDefault()});addEventListener('drop',e=>{e.preventDefault();vivo&&manda([...e.dataTransfer.files])})}
+// ---- unir
+async function sale(){if(!confirm('¿Desunir este teléfono? Para volver a usarlo habrá que leer el código otra vez.'))return;vez++;try{await pide('POST','/p/salir')}catch(e){}app&&app.olvida();E=null;v=-1;unir()}
+async function une(clave,dir){
+  try{if(app){const r=await new Promise(ok=>{const n=++num;esp[n]=(a,b)=>ok([a,b]);app.une(n,clave,dir||'')});if(r[0]!==200){let m='';try{m=JSON.parse(r[1]).error}catch(e){}throw new Error(m||'No encuentro la computadora. Revisa que los dos usen el mismo wifi.')}}
+    else await pide('POST','/p/unir',{clave,nombre:aparato()});
+    E=null;v=-1;M(h('h1',{},'puente'),h('p',{c:'dim'},'Uniendo…'));sigue()}
+  catch(e){unir(e.message)}}
+const aparato=()=>{const u=navigator.userAgent,m=u.match(/Android [\d.]+; ([^;)]+)/);return m&&m[1].trim().length>1?m[1].trim():/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':'Navegador'};
+function unir(mal,clave){
+  const c=h('input',{inputmode:'numeric',placeholder:'Código de 8 números','aria-label':'Código de 8 números',autocomplete:'off'}),d=app&&h('input',{inputmode:'decimal',placeholder:'Dirección: 192.168.1.10','aria-label':'Dirección de la computadora',autocomplete:'off'});
+  const [k,fp]=(clave||'').split('.');
+  M(h('h1',{},'puente'),mal&&h('p',{c:'mal',role:'alert'},mal),
+    k&&h('div',{c:'caja'},h('p',{},'Pasa archivos y texto entre tu teléfono y tu computadora, sin cuentas ni internet.'),
+      /Android/.test(navigator.userAgent)&&h('a',{c:'b p',href:`intent://${location.hostname}/?c=${k}&h=${fp}#Intent;scheme=puentepachi;package=org.supersnufkin.puente;S.browser_fallback_url=${encodeURIComponent(location.origin+'/puente-pachi.apk')};end`},ico('tel'),'Abrir en la app'),
+      /Android/.test(navigator.userAgent)&&h('small',{},'¿No la tienes? ',h('a',{href:'/puente-pachi.apk',style:'color:var(--ac)'},'Bájala de tu computadora'),', instálala y vuelve a tocar «Abrir en la app». Con ella compartes desde cualquier app y todo va cifrado.'),
+      h('button',{c:'b',on:()=>{history.replaceState(null,'','/');une(k)}},'Seguir en el navegador')),
+    !k&&h('div',{c:'caja'},h('p',{},app?'Abre Puente en PachiMicroOS y lee el código QR con la cámara del teléfono.':'Lee el código QR que muestra Puente en tu computadora.'),h('small',{},'O escribe los datos que aparecen debajo del código:'),d,c,h('button',{c:'b p',on:()=>c.value.trim()?une(c.value,d?d.value.trim():''):c.focus()},'Unir')))}
+window._unir=(c,m)=>{vez++;E=null;v=-1;c?une(c,'*'):unir(m)};
+if(app)app.unido()?sigue():unir();
+else{const k=location.hash.slice(1);if(/^[\w-]{8,}\.[\w-]+$/.test(k))pide('GET','/p/estado?v=-1').then(()=>{history.replaceState(null,'','/');sigue()},()=>unir('',k));
+  else pide('GET','/p/estado?v=-1').then(sigue,()=>unir())}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&E&&!vivo){v=-1;sigue()}});
+</script></body></html>
