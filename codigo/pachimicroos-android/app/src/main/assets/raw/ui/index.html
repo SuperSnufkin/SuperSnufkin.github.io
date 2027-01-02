@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>PachiRAW</title><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<section id="galeria">
+  <header class="barra"><h1>PachiRAW</h1><div class="fila"><button class="ico" id="gAcerca" aria-label="Acerca de"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg></button></div></header>
+  <div id="gSel" class="barra sel" hidden><button class="ico" id="gCancela" aria-label="Cancelar selección"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="gCuenta"></b><div class="fila"><button class="txt" id="gPegar">Pegar ajustes</button><button class="txt" id="gExportar">Exportar</button><button class="txt" id="gQuitar">Quitar</button></div></div>
+  <div id="rejilla"></div>
+  <div id="vacio" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="2"/><path d="M5 32l11-10 9 8 6-5 12 10"/><circle cx="32" cy="18" r="3"/></svg><h2>Abre tu primera foto</h2><p>RAW de cualquier cámara: DNG, NEF, CR2, CR3, ARW, RAF, ORF, RW2, PEF y muchos más. También JPG.</p></div>
+  <footer id="gAbrir"><button class="gris" id="bCarpeta">Abrir carpeta</button><button class="claro" id="bFotos">Abrir fotos</button></footer>
+</section>
+<section id="editor" hidden>
+  <header class="barra"><button class="ico" id="eVolver" aria-label="Volver a la galería"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div id="eNombre"></div><div class="fila"><button class="ico" id="eDes" aria-label="Deshacer"><svg viewBox="0 0 24 24"><path d="M4 9h10a5 5 0 010 10H8M8 5L4 9l4 4"/></svg></button><button class="ico" id="eReh" aria-label="Rehacer"><svg viewBox="0 0 24 24"><path d="M20 9H10a5 5 0 000 10h6M16 5l4 4-4 4"/></svg></button><button class="ico" id="eMas" aria-label="Más opciones"><svg viewBox="0 0 24 24"><path d="M12 5v.5M12 12v.5M12 19v.5" stroke-width="3" stroke-linecap="round"/></svg></button><button class="ico" id="eExp" aria-label="Exportar"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v7h14v-7"/></svg></button></div></header>
+  <div id="cuerpo">
+    <div id="escena"><img id="previa" alt=""><canvas id="marcaC"></canvas><svg id="capa"></svg><button id="histo" aria-label="Histograma. Toca para avisar de luces y sombras perdidas"><canvas width="272" height="104"></canvas></button><div id="datos"></div><div id="zoomv" hidden></div><div id="aviso" hidden></div><div id="cargando" hidden><i></i><span></span></div></div>
+    <div id="panel"><div id="rapida"><button class="past" id="rAuto">Auto</button><button class="past" id="rBN"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 1a7 7 0 010 14z" fill="currentColor"/></svg>B/N</button><button class="past" id="rPerfil"></button><button class="past" id="rAntes">Antes</button></div><div id="controles"></div><nav id="fichas"></nav></div>
+  </div>
+</section>
+<div id="velo" hidden></div><div id="hoja" hidden role="dialog" aria-modal="true"></div><div id="tostada" role="status" hidden></div>
+<script src="app.js"></script>
+</body></html>

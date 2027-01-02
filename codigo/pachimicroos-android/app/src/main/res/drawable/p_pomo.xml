@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"><item><shape><solid android:color="#08130c"/><corners android:radius="22dp"/><size android:width="220dp" android:height="60dp"/></shape></item><item android:gravity="center" android:width="34dp" android:height="34dp" android:drawable="@drawable/v_pomo"/></layer-list>

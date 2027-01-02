@@ -1,4 +1,4 @@
-# PachiMicroOS 4.0
+# PachiMicroOS 4.0.1
 
 PachiMicroOS es un entorno ligero y modular que reúne 28 aplicaciones libres en una sola ventana: escribir, hacer música, editar video, dibujar, navegar, programar y jugar. Creado con Python y Qt.
 
@@ -8,8 +8,8 @@ Desarrollado por: Israel G. Bistrain y Pachi (Perrito de peluche)
 
 ## Descargar y usar (no hay que instalar nada)
 
-1. Descarga `PachiMicroOS-4.0-x86_64.AppImage`.
-2. Dale permiso de ejecución: clic derecho → Propiedades → Permitir ejecutar, o `chmod +x PachiMicroOS-4.0-x86_64.AppImage`.
+1. Descarga `PachiMicroOS-4.0.1-x86_64.AppImage`.
+2. Dale permiso de ejecución: clic derecho → Propiedades → Permitir ejecutar, o `chmod +x PachiMicroOS-4.0.1-x86_64.AppImage`.
 3. Ábrelo con doble clic.
 
 Funciona en cualquier distro GNU/Linux de 64 bits (Intel o AMD) con glibc 2.28 o posterior: Debian 10, MX Linux 19, Ubuntu 20.04, Linux Mint 20, Fedora 29 y todas las más nuevas. Todo va incluido: Python, Qt, el motor del navegador, los códecs, los instrumentos, el traductor y los emuladores.
@@ -50,8 +50,18 @@ Tus datos se guardan en `~/.local/share/PachiMicroOS`. Al actualizar desde la 3.
 - **Archivos**: pestañas, vista previa, y abre imágenes, música y video dentro de PachiMicroOS.
 - **Contraseñas**: bóveda cifrada (AES-256-GCM y scrypt) con códigos de dos pasos. Importa de Bitwarden, Proton Pass y Firefox.
 - **Terminal**: tu shell, en mosaico.
-- **Puente**: manda archivos y texto entre tu computadora y tu teléfono Android por wifi, sin nube.
+- **Puente**: une tu computadora y tu teléfono Android por wifi, sin nube. Sigue tus textos en los dos, guarda copias de tus fotos y usa el teléfono como mando.
 - **Pachi CO2**: tu huella de carbono.
+
+## Novedades de la versión 4.0.1
+
+Para usarse junto con PachiMicroOS 4.0 para Android:
+
+- **Textos compartidos**: el Editor tiene «Textos del teléfono». Lo que escribes ahí se guarda solo y lo sigues en cualquiera de los dos.
+- También se sincronizan el código, los haikús, las notas del calendario, los favoritos del navegador y las fuentes RSS. Las contraseñas no.
+- **Copias de seguridad** de fotos, videos, grabaciones y documentos del teléfono, en `Documentos/PachiMicroOS/Copias`.
+- **Teléfono como mando** para Juegos, Piano, Música y Diapositivas.
+- Corregido: el emulador de Nintendo 64 podía cerrarse al jugar y el Editor podía fallar al cerrar un documento.
 
 ## Novedades de la versión 4.0
 
@@ -63,7 +73,7 @@ Tus datos se guardan en `~/.local/share/PachiMicroOS`. Al actualizar desde la 3.
 
 Atajos: Ctrl+K buscar · Ctrl+W cerrar pestaña · Ctrl+Tab siguiente pestaña · Ctrl+, ajustes.
 
-La versión 4.0 es para GNU/Linux. En Windows sigue disponible la 3.0.
+Las versiones 4 son para GNU/Linux. En Windows sigue disponible la 3.0. El código de la app de Android está en [`pachimicroos-android`](../pachimicroos-android).
 
 ## Puente y privacidad
 
@@ -80,13 +90,13 @@ pip install -r requirements.txt
 python main.py
 ```
 
-Las piezas compiladas (`lib/`: emuladores, motor RAW, voces y herramientas de PachiCode) y los modelos del traductor (`assets/trad`) no están en este repositorio. Para sacarlas, ejecuta `./PachiMicroOS-4.0-x86_64.AppImage --appimage-extract` y copia `lib` y `assets/trad` desde `squashfs-root/usr/share/pachimicroos`.
+Las piezas compiladas (`lib/`: emuladores, motor RAW, voces y herramientas de PachiCode) y los modelos del traductor (`assets/trad`) no están en este repositorio. Para sacarlas, ejecuta `./PachiMicroOS-4.0.1-x86_64.AppImage --appimage-extract` y copia `lib` y `assets/trad` desde `squashfs-root/usr/share/pachimicroos`.
 
 ## Compilar
 
 `build_appimage.sh` explica lo que necesita y deja el AppImage en `dist/`. La app de Android está en `android/puente` y se arma con `construye.sh`, sin Gradle.
 
-Autoprueba: `./PachiMicroOS-4.0-x86_64.AppImage --autoprueba carpeta` abre todas las apps, prueba audio, radio, micrófono y navegador, y deja capturas e `informe.txt` en esa carpeta.
+Autoprueba: `./PachiMicroOS-4.0.1-x86_64.AppImage --autoprueba carpeta` abre todas las apps, prueba audio, radio, micrófono y navegador, y deja capturas e `informe.txt` en esa carpeta.
 
 ## Enlaces
 

@@ -275,6 +275,19 @@ class HaikuWriter(Pagina):
         self._t.stop()
         self._pintar_lista()
 
+    def del_telefono(self, i, t):
+        if self._t.isActive():  # lo que se está escribiendo aquí manda
+            return self._pintar_lista()
+        if str(self.id) == str(i):
+            self.cargar_id(self.id) if t is not None else self._suelta()
+        self._pintar_lista()
+
+    def _suelta(self):
+        self.id = None
+        for q in self.lineas:
+            q.clear()
+        self._t.stop()
+
     def cargar_id(self, i):
         h = next((h for h in self._todos() if h["id"] == i), None)
         if h:

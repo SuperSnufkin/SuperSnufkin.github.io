@@ -217,6 +217,12 @@ class CalendarioWidget(Pagina):
             del self.notas[k]
         self._guardar()
 
+    def del_telefono(self, *_):
+        self.notas = leer()
+        self.mes.notas = self.notas
+        self.mes.update()
+        self._dia(self.mes.dia)
+
     def _guardar(self):
         bus.guardar_json(RUTA_NOTAS, self.notas)
         self.mes.update()

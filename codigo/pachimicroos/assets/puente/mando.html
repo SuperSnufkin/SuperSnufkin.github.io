@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Mando Pachi</title><style>
+@font-face{font-family:JetBrains;src:url(letra.woff2) format("woff2");font-weight:100 800}
+:root{--bg:#020604;--up:#10241a;--line:#2c7a4b;--ac:#3dff7c;--on:#03170a;--ink:#dcefe3;--dim:#86b698}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:700 15px JetBrains,ui-monospace,monospace;overflow:hidden}
+#m{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;grid-template:auto 1fr/1fr;padding:12px}
+header{display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:44px}header small{color:var(--dim);font-weight:500}
+button{font:inherit;color:inherit;background:var(--up);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px}
+#p{position:relative}#p i{position:absolute;display:grid;place-items:center;font-style:normal;background:var(--up);border:1.5px solid var(--line);border-radius:50%;color:var(--ink)}#p i.on{background:var(--ac);color:var(--on)}#p i.r{border-radius:14px}
+#st{background:transparent!important;color:transparent!important}#st b{width:46%;height:46%;border-radius:50%;background:var(--ac)}
+</style><div id="m"><header><span id="e">Conectando…</span><button id="k">Nintendo 64</button></header><div id="p"></div></div><script>
+const P=document.getElementById('p'),E=document.getElementById('e'),K=document.getElementById('k');let n64=0,w,on=new Map,ya=new Set,st=null;
+const di=o=>{if(w&&w.readyState==1)w.send(JSON.stringify(o))};
+function une(){w=new WebSocket(`ws://${location.host}/mando/va?c=${encodeURIComponent(location.hash.slice(1))}`);let bien=0;w.onopen=()=>{bien=1;E.textContent='Jugador invitado'};w.onclose=()=>{E.innerHTML=bien?'Sin conexión <small>Intento otra vez…</small>':'Esa invitación ya no sirve <small>Pide otra</small>';setTimeout(une,bien?1500:5000)}}
+setInterval(()=>di({t:'late'}),10000);
+function arma(){P.innerHTML='';const W=P.clientWidth,H=P.clientHeight,v=H>W,u=Math.min(v?W/7.2:W/13,v?H/9:H/5.6);const pon=(n,t,x,y,z,k='')=>{const i=document.createElement('i');i.textContent=t;i.dataset.b=n;i.className=k;i.style.cssText=`left:${x-z*u/2}px;top:${y-z*u/2}px;width:${z*u}px;height:${z*u}px;font-size:${u*.42}px`;P.append(i);return i};
+  const cy=v?H*.56:H*.55,cx=v?W*.27:W*.2,dx=v?W*.77:W*.82;
+  if(n64){const s=pon('st','',cx,cy,3);s.id='st';s.innerHTML='<b></b>';for(const[n,t,a,b]of[['up','▲',0,-1],['down','▼',0,1],['left','◀',-1,0],['right','▶',1,0]])pon(n,t,cx+a*u*.95,cy+(v?3.1:-0)*u+b*u*.95+(v?0:2.6*u),.95,'r');
+    pon('b','B',dx-u*1.15,cy+u*1.1,1.25);pon('a','A',dx,cy+u*2,1.25);for(const[n,t,a,b]of[['cu','▲',0,-1],['cd','▼',0,1],['cl','◀',-1,0],['cr','▶',1,0]])pon(n,t,dx+a*u*.85,cy-u*.9+b*u*.85,.9);pon('l','L',cx,cy-u*2.3,1.1,'r');pon('r','R',dx,cy-u*3,1.1,'r');pon('z','Z',dx-u*1.9,cy-u*2.3,1.1,'r')}
+  else{for(const[n,t,a,b]of[['up','▲',0,-1],['down','▼',0,1],['left','◀',-1,0],['right','▶',1,0]])pon(n,t,cx+a*u*1.25,cy+b*u*1.25,1.3,'r');pon('b','B',dx-u*.95,cy+u*.5,1.6);pon('a','A',dx+u*.85,cy-u*.5,1.6);pon('select','SEL',W/2-u*.9,v?H*.86:H*.8,1.2,'r')}
+  pon('start','ST',W/2+(n64?0:u*.9),v?H*.9:H*.8,1.2,'r')}
+const mira=(x,y)=>{const r=P.getBoundingClientRect();let b=[],q=null,m=40;for(const i of P.children){if(i.id=='st')continue;const z=i.getBoundingClientRect(),d=Math.hypot(Math.max(z.left-x,0,x-z.right),Math.max(z.top-y,0,y-z.bottom));if(d<m){m=d;q=i.dataset.b}}if(q)b.push(q);
+  const d={};for(const n of['up','down','left','right']){const z=P.querySelector(`[data-b=${n}]`).getBoundingClientRect();d[n]=[z.left+z.width/2,z.top+z.height/2,z.width]}const ox=d.up[0],oy=d.left[1],R=d.up[2]*1.7,l=Math.hypot(x-ox,y-oy);if(l<R&&l>d.up[2]*.2){const o=Math.round(Math.atan2(y-oy,x-ox)*4/Math.PI),a=Math.abs(o);b=[];if(a<2)b.push('right');if(o>0&&o<4)b.push('down');if(a>2)b.push('left');if(o<0&&o>-4)b.push('up')}return b};
+const ve=()=>{const s=new Set([...on.values()].flat());for(const x of s)if(!ya.has(x)){ya.add(x);di({t:'b',b:x,v:1});navigator.vibrate&&navigator.vibrate(8)}for(const x of[...ya])if(!s.has(x)){ya.delete(x);di({t:'b',b:x,v:0})}for(const i of P.children)i.classList.toggle('on',ya.has(i.dataset.b))};
+const pal=e=>{const z=document.getElementById('st').getBoundingClientRect(),R=z.width/2;let x=(e.clientX-z.left-R)/R,y=(e.clientY-z.top-R)/R,l=Math.hypot(x,y);if(l>1){x/=l;y/=l}document.querySelector('#st b').style.transform=`translate(${x*60}%,${y*60}%)`;di({t:'eje',x:+x.toFixed(2),y:+y.toFixed(2)})};
+P.onpointerdown=e=>{P.setPointerCapture(e.pointerId);const s=document.getElementById('st');if(s){const z=s.getBoundingClientRect();if(Math.hypot(e.clientX-z.left-z.width/2,e.clientY-z.top-z.height/2)<z.width*.7){st=e.pointerId;return pal(e)}}on.set(e.pointerId,mira(e.clientX,e.clientY));ve()};
+P.onpointermove=e=>{if(e.pointerId===st)return pal(e);if(on.has(e.pointerId)){on.set(e.pointerId,mira(e.clientX,e.clientY));ve()}};
+P.onpointerup=P.onpointercancel=e=>{if(e.pointerId===st){st=null;const b=document.querySelector('#st b');if(b)b.style.transform='';di({t:'eje',x:0,y:0})}on.delete(e.pointerId);ve()};
+K.onclick=()=>{n64=!n64;K.textContent=n64?'NES':'Nintendo 64';on.clear();ve();arma()};addEventListener('resize',arma);addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('visibilitychange',()=>{if(document.hidden){on.clear();ve()}});arma();une()</script></html>

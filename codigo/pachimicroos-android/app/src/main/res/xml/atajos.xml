@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+<shortcut android:shortcutId="escribir" android:enabled="true" android:icon="@drawable/a_editor" android:shortcutShortLabel="@string/a_escribir"><intent android:action="org.supersnufkin.ABRE" android:targetPackage="org.supersnufkin.pachimicroos" android:targetClass="org.supersnufkin.pachimicroos.Principal"><extra android:name="app" android:value="editor"/></intent></shortcut>
+<shortcut android:shortcutId="dictar" android:enabled="true" android:icon="@drawable/a_grabadora" android:shortcutShortLabel="@string/a_dictar"><intent android:action="org.supersnufkin.ABRE" android:targetPackage="org.supersnufkin.pachimicroos" android:targetClass="org.supersnufkin.pachimicroos.Principal"><extra android:name="app" android:value="dictar"/></intent></shortcut>
+<shortcut android:shortcutId="escanear" android:enabled="true" android:icon="@drawable/a_camara" android:shortcutShortLabel="@string/a_escanear"><intent android:action="org.supersnufkin.ABRE" android:targetPackage="org.supersnufkin.pachimicroos" android:targetClass="org.supersnufkin.pachimicroos.Principal"><extra android:name="app" android:value="escanear"/></intent></shortcut>
+</shortcuts>

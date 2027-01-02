@@ -210,6 +210,9 @@ class RSSWidget(Pagina):
         return menu(self, ("Cambiar nombre…", "lapiz", lambda: pide("nombre", "Nombre")), *[(f"A la carpeta «{c}»", "ok" if c == f["carpeta"] else "archivos", lambda c=c: cambia("carpeta", "" if c == f["carpeta"] else c)) for c in cs], ("Nueva carpeta…", "mas", lambda: pide("carpeta", "Carpeta")),
                     ("Traer siempre el artículo completo", "lector", lambda: cambia("completo", 0 if f["completo"] else 1), bool(f["completo"])), ("Copiar dirección", "copiar", lambda: QApplication.clipboard().setText(f["url"])), None, ("Quitar fuente", "basura", lambda: self._quita(f)))
 
+    def del_telefono(self, *_):
+        self.pinta()
+
     def _quita(self, f):
         if confirma(self, "Quitar fuente", f"Se quita «{f['nombre']}» con sus entradas, también las guardadas.", "Quitar"):
             self.b.x("DELETE FROM fuente WHERE id=?", f["id"])

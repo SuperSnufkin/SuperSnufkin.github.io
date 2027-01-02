@@ -200,11 +200,13 @@ class Browser(Pagina):
 
     def __init__(self):
         super().__init__()
-        nuevo = not os.path.exists(DATOS)
+        nuevo = "ses" not in bus.leer_json(DATOS, {})  # la primera vez, aunque el teléfono ya haya dejado favoritos
         self.d = {"fav": [], "hist": [], "baj": [], "notas": {}, "zoom": {}, "ses": [], "cur": 0, "motor": "DuckDuckGo", "anuncios": True, "rastreo": True, "https": True, "galletas": False, "sin": [], "vert": False, "panel": "", "oscuro": False, "total": 0, **bus.leer_json(DATOS, {})}
         if nuevo:
             v = bus.leer_json(VIEJO, {})
+            ya = self.d["fav"]
             self.d["fav"] = [dict(n=n, u=u, c="") for n, u in (*FAV, *v.items()) if u not in [x for _, x in FAV] or (n, u) in FAV]
+            self.d["fav"] += [f for f in ya if f["u"] not in {x["u"] for x in self.d["fav"]}]
         self.hojas, self.cur, self.cerradas, self._pf, self.ult, self.pc, self.vivas = [], None, [], {}, "", None, []
         self.escudo = Escudo(self.d, self)
         self.escudo.s.bloqueo.connect(self._bloqueo)
@@ -1198,6 +1200,11 @@ ul{{list-style:none;margin:0;padding:0}} li a{{display:flex;gap:14px;justify-con
 <main><h1><i>~/</i>{'privada' if priv else 'navegador'}</h1><form action="{html.escape(b)}"><input name="{k}" placeholder="Buscar en {self.d['motor']}" aria-label="Buscar" autocomplete=off></form>{cuerpo}</main></html>"""
 
     # ------------------------------------------------------------ guardar y salir
+    def del_telefono(self, u, t):
+        from core import sinc
+        sinc._fav(self.d["fav"], u, None if t is None else json.loads(t))
+        self._favs()
+
     def guarda(self):
         ab = [h for h in self.hojas if h.url() and not h.priv and not h.url().startswith("data:")]
         self.d["ses"] = [dict(u=h.url(), t=h.titulo(), f=h.fija) for h in ab]

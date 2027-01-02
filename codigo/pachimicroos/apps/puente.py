@@ -7,8 +7,9 @@ from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QImage, QPixmap
 from PySide6.QtWidgets import QApplication, QDialog, QInputDialog, QLabel, QPlainTextEdit, QProgressBar
 
-from core import archivos, bus, settings
+from core import archivos, bus, settings, sinc
 from core.puente import APK, PUERTO, abre_cortafuegos, cortafuegos, destino, direcciones, enviar, orden_cortafuegos, puente
+from core.mandos import remotos
 from core.ui import (Fila, H, Icono, Pagina, V, abrir_archivos, aviso, btn, cabeza, caja, card, confirma, cuando, dim, elegir_carpeta, falla, h2, ib, lab, menu, pri, scroll, sw, tam, tarea, vaciar)
 
 ICONO = {"img": "img", "raw": "darkroom", "aud": "musica", "vid": "video", "lec": "lector"}
@@ -30,6 +31,7 @@ class Puente(Pagina):
         self.setLayout(V(cabeza("puente", ib("archivos", "Carpeta de lo recibido", self.carpeta), ib("ajustes", "Opciones", self.opciones), self.b_on), (H(iz, (scroll(caja(V(self.av, self.c_bar, self.der, None, g=12))), 1), g=14), 1), g=8, m=(20, 8, 20, 14)))
         puente.s.cambio.connect(self.cambio, Qt.QueuedConnection)
         puente.s.avance.connect(self.avance, Qt.QueuedConnection)
+        remotos.lista.connect(self.cambio)
         self._t = QTimer(self, singleShot=True, interval=60)
         self._t.timeout.connect(self.pinta)
         self._r = QTimer(self, interval=5000)  # quién sigue conectado y si cambió la red
@@ -158,6 +160,8 @@ class Puente(Pagina):
         for b in a.findChildren(type(self.b_on)):
             b.setEnabled(ok)
         self.der.addWidget(a)
+        if t and t.get("sinc"):
+            self.der.addWidget(self._juntos(t, on))
         mias = [x for x in reversed(puente.lista) if t and x["para"] == t["id"]]
         if mias:
             f = V(g=0)
@@ -178,6 +182,19 @@ class Puente(Pagina):
         if not puente.hist:
             f.addWidget(dim("Lo que mandes desde el teléfono aparecerá aquí y se guardará en " + self._corto(destino()) + ".", wrap=True))
         self.der.addWidget(card(H(h2("Recibido"), None, *([ib("basura", "Vaciar la lista (los archivos se quedan)", self.vacia)] if puente.hist else [])), f, g=6))
+
+    def _juntos(self, t, on):
+        """Lo que está igual en los dos lados, sus copias y los mandos."""
+        try:
+            n = len([e for e in os.scandir(sinc.textos()) if e.name.endswith(".html")])
+        except OSError:
+            n = 0
+        c, hay = sinc.copias(t["nombre"]), bool(t.get("copia"))
+        man = [x.nombre for x in remotos.l.values()]
+        return card(h2(f"Igual aquí y en «{t['nombre']}»"),
+                    Fila(Icono("editor", 18), (V(lab("Textos, código, haikús, calendario, favoritos y fuentes", "b", wrap=True), dim(f"Puestos al día {cuando(t['sinc']).lower()}. Las contraseñas nunca se comparten.", wrap=True), g=1), 1), btn(f"{n} {'texto' if n == 1 else 'textos'}", "editor", lambda: menu(self, *([(e[:-5], "editor", lambda e=e: bus.abrir("editor", "abrir_archivo", os.path.join(sinc.textos(), e))) for e in sorted(os.listdir(sinc.textos()), key=lambda e: -os.path.getmtime(os.path.join(sinc.textos(), e))) if e.endswith(".html") and not e.startswith(".")][:25] if n else [("Aún no hay textos", None, lambda: None)])).exec(self.cursor().pos())), linea=True, m=(4, 6, 0, 6)),
+                    Fila(Icono("img", 18), (V(lab("Copias de seguridad", "b"), dim(f"Última {cuando(t['copia']).lower()} · {self._corto(c)}" if hay else "Enciéndelas en el teléfono: Puente, Copias de seguridad.", wrap=True), g=1), 1), *([btn("Ver copias", "archivos", lambda: bus.abrir("archivos", "abrir_ruta", c))] if hay else []), linea=True, m=(4, 6, 0, 6)),
+                    Fila(Icono("juegos", 18, "ac" if man else "dim"), (V(lab("Mando", "b"), dim("Jugando: " + ", ".join(man) if man else "El teléfono maneja juegos, PachiBand, la música y las páginas del Lector.", wrap=True), g=1), 1), linea=False, m=(4, 6, 0, 6)), g=6)
 
     @staticmethod
     def _corto(r):
@@ -322,7 +339,7 @@ class Puente(Pagina):
         a, _ = sw("Encenderlo al abrir PachiMicroOS", bool(settings.get("puente_siempre")), lambda v: settings.set("puente_siempre", v), "Para recibir sin abrir esta app.")
         b, _ = sw("Copiar el texto que llegue", settings.get("puente_copia") is not False, lambda v: settings.set("puente_copia", v), "Queda listo para pegar.")
         L = [a, b, H((V(lab("Carpeta de lo recibido", "b"), c, g=1), 1), btn("Cambiar…", "archivos", cambia)),
-             dim("Con la app Puente Pachi, todo va cifrado entre el teléfono y esta computadora. Desde el navegador del teléfono va sin cifrar por tu wifi: úsalo solo en redes de confianza.", wrap=True)]
+             dim("Con PachiMicroOS para Android, todo va cifrado entre el teléfono y esta computadora. Desde el navegador del teléfono va sin cifrar por tu wifi: úsalo solo en redes de confianza.", wrap=True)]
         if APK.exists():
             L.insert(3, H((V(lab("App para Android", "b"), dim("El código QR ya la ofrece. También puedes guardarla y pasarla tú."), g=1), 1), btn("Guardar APK…", "baja", self._apk)))
         d.setLayout(V(*L, H(None, pri("Listo", "ok", d.accept)), g=16, m=(20, 18, 20, 16)))

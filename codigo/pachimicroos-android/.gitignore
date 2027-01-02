@@ -1,0 +1,13 @@
+build/
+.gradle/
+.kotlin/
+.cxx/
+local.properties
+*.jks
+*.properties.firma
+app/libs/*.aar
+app/src/main/jniLibs/
+app/src/main/assets/dicta/
+app/src/main/assets/libs/trad/
+app/src/main/assets/libs/py/
+__pycache__/

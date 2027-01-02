@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 APP_NAME = "PachiMicroOS"
-VERSION = "4.0"
+VERSION = "4.0.1"
 
 
 def resource_dir() -> Path:

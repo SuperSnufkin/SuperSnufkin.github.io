@@ -136,8 +136,9 @@ class Emulador:
         L.retro_serialize.argtypes = L.retro_unserialize.argtypes = [C.c_void_p, C.c_size_t]
         self.cb = [ENV(self.env), VID(self.video), AUD(lambda a, b: None), AUDB(self.audio), POLL(lambda: None), INP(self.entrada)]
         self.log = LOG(lambda n, t: print("núcleo:", (t or b"").decode(errors="replace").strip(), file=sys.stderr) if n > 1 else None)
+        self.vars = {}  # el núcleo anuncia aquí sus opciones con su valor recomendado; encima van las nuestras
         L.retro_set_environment(self.cb[0])
-        self.vars = self._variables()
+        self.vars.update(self._variables())
         for n, c in zip(("video_refresh", "audio_sample", "audio_sample_batch", "input_poll", "input_state"), self.cb[1:]):
             getattr(L, "retro_set_" + n)(c)
         L.retro_init()
@@ -170,6 +171,14 @@ class Emulador:
             return x is not None
         elif c == 17:
             pon(B_, False)
+        elif c == 16:
+            v = C.cast(d, C.POINTER(Var))
+            i = 0
+            while v[i].k:
+                x = (v[i].v or b"").partition(b";")[2].strip().split(b"|")[0]
+                if x:
+                    self.vars.setdefault(v[i].k, x)
+                i += 1
         elif c == 52:
             pon(C.c_uint, 0)
         elif c == 39:

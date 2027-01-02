@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="a_escribir">Escribir</string><string name="a_dictar">Dictar</string><string name="a_escanear">Escanear</string><string name="a_musica">Música</string>
+<style name="Tema" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@color/fondo</item><item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">@android:color/transparent</item><item name="android:enforceNavigationBarContrast">false</item><item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item><item name="android:colorAccent">#3DFF7A</item></style>
+<color name="fondo">#040A06</color></resources>

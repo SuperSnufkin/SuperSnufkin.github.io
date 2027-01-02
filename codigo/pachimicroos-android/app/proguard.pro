@@ -1,0 +1,7 @@
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
+-keep class com.k2fsa.sherpa.onnx.** { *; }
+-keep class org.supersnufkin.pachimicroos.Nativo { *; }
+-keep class com.supersnufkin.pachiraw.Motor { *; }
+-keepclasseswithmembernames class * { native <methods>; }
+-dontobfuscate
+-dontwarn javax.**

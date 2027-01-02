@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Arma dist/PachiMicroOS-4.0-x86_64.AppImage. Sirve en cualquier distro con glibc 2.28 o posterior, sin instalar nada.
+# Arma dist/PachiMicroOS-4.0.1-x86_64.AppImage. Sirve en cualquier distro con glibc 2.28 o posterior, sin instalar nada.
 #
 #   PY=…       Python 3.12 reubicable (python-build-standalone) con requirements.txt instalado
 #   BIB=…      carpeta para las bibliotecas; se llena sola la primera vez (paquetes de Ubuntu 18.04 y 20.04)

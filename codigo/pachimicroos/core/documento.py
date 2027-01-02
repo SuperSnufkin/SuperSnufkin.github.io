@@ -3,12 +3,52 @@ import base64
 import html
 import mimetypes
 import posixpath
+import re
 import zipfile
 
 from lxml import etree
 
 CODIGO = {".py", ".js", ".ts", ".css", ".json", ".c", ".h", ".cpp", ".sh", ".java", ".kt", ".xml", ".yml", ".yaml", ".toml", ".ini", ".sql", ".rs", ".go",
           ".lua", ".php", ".rb", ".html", ".htm", ".svg", ".csv", ".log", ".conf", ".desktop"}
+
+
+def html_limpio(h, tam=12):
+    """El HTML de Qt sin lo que es propio de la hoja: letra, tinta y medidas de siempre. Así se lee igual en el teléfono."""
+    from lxml import html as H
+    x = H.document_fromstring(h)
+    b = x.find("body")
+    if b is None:
+        return ""
+    for m in [m for m in b.iter("table") if "-qt-table-type: root" in m.get("style", "")]:  # el marco de la página no es una tabla
+        td = next(m.iter("td"), None)
+        if td is not None:
+            for e in list(td):
+                m.addprevious(e)
+            m.drop_tree()
+    for e in b.iter():
+        if not isinstance(e.tag, str):
+            continue
+        s = dict((k.strip().lower(), v.strip()) for k, _, v in (p.partition(":") for p in e.get("style", "").split(";")) if v.strip())
+        o = {k: v for k, v in s.items() if k in ("font-weight", "font-style", "text-decoration", "color", "background-color", "text-align")}
+        if s.get("font-size") and e.tag == "span" and not any(a.tag in ("h1", "h2", "h3", "h4", "h5", "h6") for a in e.iterancestors()) and s["font-size"] not in (f"{tam}pt", f"{tam:.1f}pt"):
+            o["font-size"] = s["font-size"]
+        if o.get("color", "").lower() in ("#1b1b1b", "#000000", "#000"):
+            o.pop("color")
+        if o.get("font-weight") in ("400", "normal") or e.tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            o.pop("font-weight", None)
+        if any(a.tag in ("h1", "h2", "h3", "h4", "h5", "h6") for a in e.iterancestors()):
+            o.pop("font-weight", None)
+        ml = s.get("margin-left", "0px")
+        ind = float((re.match(r"[\d.]+", ml) or [0])[0]) + 40 * int(s.get("-qt-block-indent") or 0)
+        if ind and e.tag in ("p", "h1", "h2", "h3"):
+            o["margin-left"] = f"{ind:.0f}px"
+        for k in [k for k in e.attrib if k not in ("href", "src", "width", "height", "align", "colspan", "rowspan", "alt", "border", "cellpadding", "cellspacing")]:
+            del e.attrib[k]
+        if o:
+            e.set("style", ";".join(f"{k}:{v}" for k, v in o.items()))
+    for e in [e for e in b.iter("span") if not e.attrib]:
+        e.drop_tag()
+    return ((b.text or "") + "".join(H.tostring(e, encoding="unicode", method="html") for e in b)).strip()
 
 
 def _n(e):

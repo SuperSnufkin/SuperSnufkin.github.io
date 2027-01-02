@@ -1,0 +1,59 @@
+PachiMicroOS 4.0 para Android
+Copyright (C) 2027 Israel G. Bistrain y Pachi
+Software libre bajo la GNU General Public License, versión 3 (GPLv3). Puedes usarlo, estudiarlo, compartirlo y cambiarlo. No trae ninguna garantía.
+Texto completo: https://www.gnu.org/licenses/gpl-3.0.html
+
+Incluye trabajo de otras personas, con su propia licencia:
+
+JUEGOS
+Nestopia UE · GPLv2 o posterior
+mupen64plus-next y sus partes (GLideN64, RSP HLE) · GPLv2 o posterior
+libretro.h · MIT
+Stockfish 19 y stockfish.js · GPLv3
+
+VOZ Y TRADUCCIÓN
+sherpa-onnx · Apache 2.0
+ONNX Runtime · MIT
+Kroko ASR, modelo de español, de Banafo · CC BY-SA 4.0
+Silero VAD · MIT
+Bergamot Translator y modelos de Firefox Translations, de Mozilla · MPL 2.0
+Tesseract y tesseract.js · Apache 2.0
+
+DOCUMENTOS Y CÓDIGO
+PDF.js, de Mozilla · Apache 2.0
+pdf-lib · MIT
+Tipos Foxit y Liberation para PDF · BSD y OFL 1.1
+JSZip · MIT
+CodeMirror 6 · MIT
+Pyodide · MPL 2.0
+Python · PSF
+Fengari (Lua) · MIT
+sql.js y SQLite · MIT y dominio público
+xterm.js · MIT
+
+FOTOS, MAPAS Y CÓDIGOS
+LibRaw · LGPL 2.1 o CDDL 1.0
+libjpeg-turbo · IJG y BSD
+zlib · zlib
+Leaflet · BSD de 2 cláusulas
+Mapas de OpenStreetMap · ODbL
+jsQR · Apache 2.0
+qrcode-generator · MIT
+ZXing · Apache 2.0
+
+ANDROID
+AndroidX, CameraX, Media3 y WorkManager · Apache 2.0
+Kotlin · Apache 2.0
+
+LETRAS
+JetBrains Mono y Literata · OFL 1.1
+Inter, Cormorant, Playfair, Courier Prime, Caveat, Bebas Neue, Montserrat, Great Vibes y Barlow · OFL 1.1
+
+LISTAS DEL NAVEGADOR
+EasyList, EasyPrivacy y lista en español · GPLv3 o CC BY-SA 3.0
+
+DATOS EN LÍNEA
+Clima: Open-Meteo · CC BY 4.0
+Emisoras: Radio Browser · dominio público
+
+Los nombres Nintendo 64 y NES son marcas de sus dueños. Esta app no incluye ningún juego.

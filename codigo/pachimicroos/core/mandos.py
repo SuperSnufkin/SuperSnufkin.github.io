@@ -46,6 +46,37 @@ class Mando:
         return max((self.v.get(x, 0) for x in self.m.get(n, [n])), default=0)
 
 
+class Remoto:
+    """Un teléfono que hace de mando: manda nombres de botones, no códigos."""
+    DE = {"up": ("carriba",), "down": ("cabajo",), "left": ("cizq",), "right": ("cder",), "a": ("abajo",), "b": ("izq",), "z": ("zl",), "l": ("l",), "r": ("r",), "start": ("start",), "select": ("select",), "cu": ("ry-",), "cd": ("ry+",), "cl": ("rx-",), "cr": ("rx+",)}
+
+    def __init__(self, nombre):
+        self.nombre, self.v = nombre, {}
+
+    def boton(self, b, v):
+        for n in self.DE.get(b, ()):
+            self.v[n] = 1.0 if v else 0.0
+
+    def eje(self, x, y):
+        x, y = max(-1.0, min(1.0, float(x))), max(-1.0, min(1.0, float(y)))
+        self.v.update({"lx+": max(0, x), "lx-": max(0, -x), "ly+": max(0, y), "ly-": max(0, -y)})
+
+    def valor(self, n):
+        return self.v.get(n, 0)
+
+
+class _Remotos(QObject):
+    cambio = Signal()
+    lista = Signal()
+
+    def __init__(self):
+        super().__init__()
+        self.l = {}
+
+
+remotos = _Remotos()
+
+
 class Mandos(QObject):
     cambio = Signal()
     crudo = Signal(str)  # para asignar: lo último que se apretó
@@ -57,10 +88,12 @@ class Mandos(QObject):
         self.t = QTimer(self, interval=2000)
         self.t.timeout.connect(self.busca)
         self.t.start()
+        remotos.cambio.connect(self.cambio)
+        remotos.lista.connect(self.lista)
         self.busca()
 
     def todos(self):
-        return [self.l[k] for k in sorted(self.l)]
+        return [self.l[k] for k in sorted(self.l)] + list(remotos.l.values())
 
     def busca(self):
         antes = set(self.l)

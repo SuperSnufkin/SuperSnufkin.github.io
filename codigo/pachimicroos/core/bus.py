@@ -28,6 +28,11 @@ def abrir(app_id, metodo=None, *args):
     return w
 
 
+def vivo(app_id):
+    """La app, si está abierta en alguna pestaña."""
+    return next((w for w, i in launcher.tab_ids.items() if i == app_id), None) if launcher and app_id else None
+
+
 def leer_json(ruta, defecto):
     try:
         with open(ruta, encoding="utf-8") as f:

@@ -11,8 +11,11 @@ from PySide6.QtGui import (QColor, QFont, QFontDatabase, QGuiApplication, QImage
 from PySide6.QtWidgets import (QCheckBox, QColorDialog, QComboBox, QDoubleSpinBox, QFrame, QGraphicsScene, QGraphicsTextItem, QGraphicsView, QInputDialog, QLineEdit, QPlainTextEdit,
                                QStackedWidget, QTabBar, QWidget)
 
-from core import bus, documento, ortografia, theme
+from shiboken6 import isValid
+
+from core import bus, documento, ortografia, sinc, theme
 from core.paths import data_file
+from core.puente import puente
 from core.ui import (Barra, Boton, Fila, H, Interruptor, Pagina, Seg, V, abrir_archivos, aviso, btn, caja, confirma, dim, falla, guardar_como, h2, ib, lab, menu,
                      pri, scroll, sep_v, vaciar)
 
@@ -355,7 +358,7 @@ class Documento(QWidget):
             self.doc.cursorPositionChanged.connect(lambda _: app.al_mover())
             self.doc.documentLayout().pageCountChanged.connect(lambda _: self._escena())
             self.hoja()
-            ortografia.cargar("es_MX", lambda: QTimer.singleShot(0, self.orto, self.orto.rehighlight))
+            ortografia.cargar("es_MX", lambda o=self.orto: isValid(o) and QTimer.singleShot(0, o, o.rehighlight))
         self.doc.contentsChanged.connect(self.cambio)
         self.doc.setModified(False)
         self._t = QTimer(self)
@@ -590,8 +593,9 @@ class HackerEditor(Pagina):
         self.zoom = Barra(50, 250, 100, self._zoom)
         self.zoom.setFixedWidth(120)
         self.zoom_l = dim("100 %")
+        self.b_tel = btn("Textos del teléfono", "tel", lambda: menu(self, *self._textos()).exec(self.b_tel.mapToGlobal(self.b_tel.rect().bottomLeft())), "ghost")
         pie = H(None, dim("Modo código"), self.cod, 12, self.zoom, self.zoom_l)
-        self.setLayout(V(H(self.ruta_l, self.guardado, None, self.pest), self._menus(), b1, self.b2, self.bus_, (H((self.docs, 1), lado, g=0), 1), pie, g=5, m=(18, 6, 18, 6)))
+        self.setLayout(V(H(self.ruta_l, self.guardado, None, self.b_tel, self.pest), self._menus(), b1, self.b2, self.bus_, (H((self.docs, 1), lado, g=0), 1), pie, g=5, m=(18, 6, 18, 6)))
         for k, f in (("Ctrl+N", self.nuevo), ("Ctrl+O", self.abrir), ("Ctrl+S", self.guardar), ("Ctrl+Shift+S", self.guardar_como), ("Ctrl+F", self.ver_busqueda), ("Ctrl+H", self.ver_busqueda), ("F3", self.sig),
                      ("Ctrl+B", self.negrita), ("Ctrl+I", self.cursiva), ("Ctrl+U", self.subrayado), ("Ctrl+P", self.imprimir), ("Ctrl+G", self.ir_linea), ("Ctrl+Shift+V", lambda: self.d().pegar(True)),
                      ("Ctrl+Shift+Z", lambda: self.d().doc.redo())):
@@ -600,6 +604,9 @@ class HackerEditor(Pagina):
         self._a = QTimer(self)
         self._a.timeout.connect(self.guardar_sesion)
         self._a.start(8000)
+        self._s = QTimer(self, interval=1500)
+        self._s.timeout.connect(self._solo)
+        self._s.start()
         self._restaurar()
 
     # ------------------------------------------------------------ menús
@@ -769,14 +776,18 @@ class HackerEditor(Pagina):
             if self.docs.widget(i).ruta == f:
                 return self.pest.setCurrentIndex(i)
         ext = Path(f).suffix.lower()
+        suyo = sinc.es_texto(f)
         try:
-            if ext in (".odt", ".docx", ".md"):
+            if ext in (".odt", ".docx", ".md") or suyo:
                 d = Documento(self, f)
                 if ext == ".odt":
                     h, pg = documento.odt_a_html(f)
                     d.pg.update(pg)
                     d.pg["hoja"] = next((n for n, (a, b) in HOJAS.items() if abs(min(a, b) - min(d.pg["ancho"], d.pg["alto"])) < .15 and abs(max(a, b) - max(d.pg["ancho"], d.pg["alto"])) < .15), "A medida")
                     d.doc.setHtml(h)
+                elif suyo:
+                    d.doc.setHtml(Path(f).read_text(encoding="utf-8", errors="replace"))
+                    d.visto = sinc.lee("texto/" + Path(f).name)[1]
                 elif ext == ".docx":
                     d.doc.setHtml(documento.docx_a_html(f))
                 else:
@@ -836,8 +847,75 @@ class HackerEditor(Pagina):
         t = self.d().doc.begin().text().strip()[:50]
         return ("".join(c for c in t if c.isalnum() or c in " -_") or "Documento") + ext
 
-    def _escribir(self, d, r, copia=False):
+    # ------------------------------------------------------------ los textos que también están en el teléfono
+    def _textos(self):
+        import os as o
+        try:
+            l = sorted((e for e in o.scandir(sinc.textos()) if e.name.endswith(".html")), key=lambda e: -e.stat().st_mtime)[:25]
+        except OSError:
+            l = []
+        d = self.d()
+        return [("Texto nuevo para los dos…", "mas", self.texto_nuevo), *([("Pasar este documento a los textos del teléfono", "tel", self.texto_pasa)] if d and not d.codigo and not sinc.es_texto(d.ruta) and not d.doc.isEmpty() else []),
+                *([None] if l else []), *[(e.name[:-5], "editor", lambda r=e.path: self.abrir_archivo(r)) for e in l]]
+
+    def _texto_libre(self, n):
+        n = sinc.limpio(n)[:80]
+        r, i = os.path.join(sinc.textos(), n + ".html"), 2
+        while os.path.exists(r):
+            r, i = os.path.join(sinc.textos(), f"{n} {i}.html"), i + 1
+        os.makedirs(sinc.textos(), exist_ok=True)
+        return r
+
+    def texto_nuevo(self):
+        n, ok = QInputDialog.getText(self, "Texto para los dos", "Título:")
+        if ok and n.strip():
+            self.nuevo()
+            self.d().ruta = self._texto_libre(n)
+            self._escribir(self.d(), self.d().ruta)
+            self._titulos()
+            self.d().foco()
+
+    def texto_pasa(self):
+        d = self.d()
+        d.ruta = self._texto_libre(Path(d.ruta).stem if d.ruta else self._sugerido(""))
+        self._escribir(d, d.ruta)
+        self.decir("Ya está en tus textos: el teléfono lo verá con el Puente encendido")
+
+    def _solo(self):
+        """Los textos compartidos se guardan solos, como en el teléfono."""
+        for i in range(self.docs.count()):
+            d = self.docs.widget(i)
+            if not d.codigo and sinc.es_texto(d.ruta) and d.doc.isModified():
+                self._escribir(d, d.ruta, solo=True)
+
+    def del_telefono(self, r, t):
+        """El teléfono cambió un texto que está abierto aquí."""
+        d = next((self.docs.widget(i) for i in range(self.docs.count()) if self.docs.widget(i).ruta == r), None)
+        if not d or d.codigo:
+            return
+        if d.doc.isModified():  # lo de aquí no se pierde: queda en otro archivo
+            d.ruta = self._texto_libre(Path(r).stem + " (computadora)")
+            self._escribir(d, d.ruta)
+            return self.decir("El teléfono cambió este texto al mismo tiempo: lo tuyo quedó en una copia")
+        if t is None:
+            d.ruta = None
+            d.doc.setModified(True)
+            return self._titulos()
+        p, v = d.cursor().position(), d.vista.verticalScrollBar().value()
+        d.doc.setHtml(t)
+        self._tinta(d)
+        d.hoja()
+        c = d.cursor()
+        c.setPosition(min(p, max(0, d.doc.characterCount() - 1)))
+        d.poner_cursor(c)
+        d.vista.verticalScrollBar().setValue(v)
+        d.visto = sinc.lee("texto/" + Path(r).name)[1]
+        d.doc.setModified(False)
+        self.guardado.setText(f"del teléfono {time.strftime('%H:%M')}")
+
+    def _escribir(self, d, r, copia=False, solo=False):
         ext, tmp = Path(r).suffix.lower(), r + ".tmp"
+        suyo = sinc.es_texto(r) and not d.codigo
         try:
             if ext == ".odt":
                 w = QTextDocumentWriter(tmp, b"ODF")
@@ -851,18 +929,26 @@ class HackerEditor(Pagina):
             elif ext == ".pdf":
                 self._pdf(d, tmp)
             else:
-                t = d.html() if ext in (".html", ".htm") and not d.codigo else d.doc.toMarkdown() if ext == ".md" and not d.codigo else d.doc.toPlainText()
+                t = documento.html_limpio(d.html()) if suyo else d.html() if ext in (".html", ".htm") and not d.codigo else d.doc.toMarkdown() if ext == ".md" and not d.codigo else d.doc.toPlainText()
                 Path(tmp).write_text(t + ("" if t.endswith("\n") or not t else "\n"), encoding="utf-8")
             os.replace(tmp, r)
+            if suyo:
+                d.visto = sinc.lee("texto/" + Path(r).name)[1]
+                puente.toca_luego()
         except Exception as e:
+            if solo:
+                self.guardado.setText("sin guardar")
+                return False
             falla(self, "No se pudo guardar", e)
             return False
         if not copia:
             d.doc.setModified(False)
             self.guardado.setText(f"guardado {time.strftime('%H:%M')}")
-            bus.reciente("editor", Path(r).name, "abrir_archivo", r)
+            if not solo:
+                bus.reciente("editor", Path(r).name, "abrir_archivo", r)
             self._titulos()
-        self.decir(f"Guardado en {r}")
+        if not solo:
+            self.decir(f"Guardado en {r}")
         return True
 
     def _limpio(self, d):
@@ -1334,6 +1420,8 @@ class HackerEditor(Pagina):
 
     def closeEvent(self, e):
         self._a.stop()
+        self._s.stop()
+        self._solo()
         self.guardar_sesion()  # nada se pierde: lo no guardado vuelve al abrir
         super().closeEvent(e)
 
